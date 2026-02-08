@@ -53,6 +53,8 @@ Set these environment variables before ingestion:
 - PINECONE_INDEX_HOST
 - PINECONE_INDEX
 
+Canonical namespace is mtg-rules-atoms-v1. default is deprecated and may be deleted later.
+
 Canonical embedding spec lives in magic_agent/embeddings_config.py:
 
 - Model: text-embedding-3-large
