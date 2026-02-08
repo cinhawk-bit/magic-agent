@@ -6,6 +6,7 @@ __pycache__/
 
 # Virtual environments
 .venv/
+venv/
 
 # VS Code
 .vscode/
@@ -18,12 +19,19 @@ data/airtable_rules.csv
 # Notebooks
 .ipynb_checkpoints/
 
+# Test caches
+.pytest_cache/
+
 # OS files
 .DS_Store
 Thumbs.db
 
+# Node dependencies
+node_modules/
+
 # Logs
 *.log
+rules/ingest_logs/
 
 # Build artifacts
 build/
@@ -53,3 +61,6 @@ next_steps.md
 archive/
 artifacts/
 artifacts_archive/
+
+# Generated atoms outputs
+rules/atoms_fixed/
