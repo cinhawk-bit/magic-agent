@@ -1,0 +1,55 @@
+# Python caches
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environments
+.venv/
+
+# VS Code
+.vscode/
+
+# Data and vector store (regenerate on demand)
+vectorstore/
+data/scryfall_cache.jsonl
+data/airtable_rules.csv
+
+# Notebooks
+.ipynb_checkpoints/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# Local secrets and environment
+.env
+.env.*
+.env.local
+rules/.env
+rules/.env.*
+
+# Vector store artifacts (regenerated)
+vectorstore/
+
+# Python cache
+__pycache__/
+
+# Planning/next steps docs (keep out of commits)
+NEXT_STEPS.md
+next_steps.md
+NEXT_STEPS.md
+next_steps.md
+
+# Archives and artifacts
+archive/
+artifacts/
+artifacts_archive/

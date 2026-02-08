@@ -1,0 +1,2696 @@
+[
+  {
+    "id": "cr:608.1",
+    "rule_id": "608.1",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "608",
+    "source": "CR",
+    "text": "608.1. Each time all players pass in succession, the spell or ability on top of the stack resolves. (See rule 609, “Effects.”)",
+    "tags": [
+      "resolution"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:608.2",
+    "rule_id": "608.2",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "608",
+    "source": "CR",
+    "text": "608.2. If the object that’s resolving is an instant spell, a sorcery spell, or an ability, its resolution may involve several steps. The steps described in rules 608.2a and 608.2b are followed first. The steps described in rules 608.2c–m are then followed as appropriate, in no specific order. The steps described in rule 608.2n and 608.2p are followed last.",
+    "tags": [
+      "resolution"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:608.2a",
+    "rule_id": "608.2a",
+    "parent_rule_id": "608.2",
+    "atom_type": "exception",
+    "section": "608",
+    "source": "CR",
+    "text": "608.2a If a triggered ability has an intervening “if” clause, it checks whether the clause’s condition is true. If it isn’t, the ability is removed from the stack and does nothing. Otherwise, it continues to resolve. See rule 603.4.",
+    "tags": [
+      "resolution"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "608.2"
+    ]
+  },
+  {
+    "id": "cr:608.2b",
+    "rule_id": "608.2b",
+    "parent_rule_id": "608.2",
+    "atom_type": "exception",
+    "section": "608",
+    "source": "CR",
+    "text": "608.2b If the spell or ability specifies targets, it checks whether the targets are still legal. A target that’s no longer in the zone it was in when it was targeted is illegal. Other changes to the game state may cause a target to no longer be legal; for example, its characteristics may have changed or an effect may have changed the text of the spell. If the source of an ability has left the zone it was in, its last known information is used during this process. If all its targets, for every instance of the word “target,” are now illegal, the spell or ability doesn’t resolve. It’s removed from the stack and, if it’s a spell, put into its owner’s graveyard. Otherwise, the spell or ability will resolve normally. Illegal targets, if any, won’t be affected by parts of a resolving spell’s effect for which they’re illegal. Other parts of the effect for which those targets are not illegal may still affect them. If the spell or ability creates any continuous effects that affect game rules (see rule 613.11), those effects don’t apply to illegal targets. If part of the effect requires information about an illegal target, it fails to determine any such information. Any part of the effect that requires that information won’t happen.\nExample: Sorin’s Thirst is a black instant that reads, “Sorin’s Thirst deals 2 damage to target creature and you gain 2 life.” If the creature isn’t a legal target during the resolution of Sorin’s Thirst (say, if the creature has gained protection from black or left the battlefield), then Sorin’s Thirst doesn’t resolve. Its controller doesn’t gain any life.\nExample: Plague Spores reads, “Destroy target nonblack creature and target land. They can’t be regenerated.” Suppose the same creature land is chosen both as the nonblack creature and as the land, and the color of the creature land is changed to black before Plague Spores resolves. Plague Spores still resolves because the black creature land is still a legal target for the “target land” part of the spell. The “destroy target nonblack creature” part of the spell won’t affect that permanent, but the “destroy target land” part of the spell will still destroy it. It can’t be regenerated.",
+    "tags": [
+      "resolution"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "608.2"
+    ]
+  },
+  {
+    "id": "cr:608.2c",
+    "rule_id": "608.2c",
+    "parent_rule_id": "608.2",
+    "atom_type": "exception",
+    "section": "608",
+    "source": "CR",
+    "text": "608.2c The controller of the spell or ability follows its instructions in the order written. However, replacement effects may modify these actions. In some cases, later text on the card may modify the meaning of earlier text (for example, “Destroy target creature. It can’t be regenerated” or “Counter target spell. If that spell is countered this way, put it on top of its owner’s library instead of into its owner’s graveyard.”) Don’t just apply effects step by step without thinking in these cases—read the whole text and apply the rules of English to the text.",
+    "tags": [
+      "resolution"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "608.2"
+    ]
+  },
+  {
+    "id": "cr:608.2d",
+    "rule_id": "608.2d",
+    "parent_rule_id": "608.2",
+    "atom_type": "exception",
+    "section": "608",
+    "source": "CR",
+    "text": "608.2d If an effect of a spell or ability offers any choices other than choices already made as part of casting the spell, activating the ability, or otherwise putting the spell or ability on the stack, the player announces these while applying the effect. The player can’t choose an option that’s illegal or impossible, with the exception that having a library with no cards in it doesn’t make drawing a card an impossible action (see rule 121.3). If an effect divides or distributes something, such as damage or counters, as a player chooses among any number of untargeted players and/or objects, the player chooses the amount and division such that each chosen player or object receives at least one of whatever is being divided. (Note that if an effect divides or distributes something, such as damage or counters, as a player chooses among some number of target objects and/or players, the amount and division were determined as the spell or ability was put onto the stack rather than at this time; see rule 601.2d.)\nExample: A spell’s instruction reads, “You may sacrifice a creature. If you don’t, you lose 4 life.” A player who controls no creatures can’t choose the sacrifice option.",
+    "tags": [
+      "resolution"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "608.2"
+    ]
+  },
+  {
+    "id": "cr:608.2e",
+    "rule_id": "608.2e",
+    "parent_rule_id": "608.2",
+    "atom_type": "exception",
+    "section": "608",
+    "source": "CR",
+    "text": "608.2e Some spells and abilities have multiple steps or actions, denoted by separate sentences or clauses, that involve multiple players. In these cases, the choices for the first action are made in APNAP order, and then the first action is processed simultaneously. Then the choices for the second action are made in APNAP order, and then that action is processed simultaneously, and so on. See rule 101.4.",
+    "tags": [
+      "resolution"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "608.2"
+    ]
+  },
+  {
+    "id": "cr:608.2f",
+    "rule_id": "608.2f",
+    "parent_rule_id": "608.2",
+    "atom_type": "exception",
+    "section": "608",
+    "source": "CR",
+    "text": "608.2f Some spells and abilities include actions taken on multiple players and/or objects. In most cases, each such action is processed simultaneously. If the action can’t be processed simultaneously, it’s instead processed considering each affected player or object individually. APNAP order is used to make the primary determination of the order of those actions. Secondarily, if the action is to be taken on both a player and an object they control or on multiple objects controlled by the same player, the player who controls the resolving spell or ability chooses the relative order of those actions.\nExample: Blatant Thievery says “For each opponent, gain control of target permanent that player controls.” As Blatant Thievery resolves, its controller gains control of all permanents chosen as targets simultaneously.\nExample: Soulfire Eruption says, in part, “Choose any number of target creatures, planeswalkers, and/or players. For each of them, exile the top card of your library, then Soulfire Eruption deals damage equal to that card’s mana value to that permanent or player.” A player casts Soulfire Eruption targeting an opponent and a creature that opponent controls. As Soulfire Eruption resolves, the player can’t exile the top card of their library multiple times at the same time, so they first choose which target they are considering, then they exile the top card of their library, and finally Soulfire Eruption deals damage to that target. They then repeat this process for the remaining target. ",
+    "tags": [
+      "resolution"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "608.2"
+    ]
+  },
+  {
+    "id": "cr:608.2g",
+    "rule_id": "608.2g",
+    "parent_rule_id": "608.2",
+    "atom_type": "exception",
+    "section": "608",
+    "source": "CR",
+    "text": "608.2g If an effect gives a player the option to pay mana, they may activate mana abilities before taking that action. If an effect specifically instructs or allows a player to cast a spell during resolution, they do so by following the steps in rules 601.2a–i, except no player receives priority after it’s cast. That spell becomes the topmost object on the stack, and the currently resolving spell or ability continues to resolve, which may include casting other spells this way. No other spells can normally be cast and no other abilities can normally be activated during resolution.",
+    "tags": [
+      "resolution"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "608.2"
+    ]
+  },
+  {
+    "id": "cr:608.2h",
+    "rule_id": "608.2h",
+    "parent_rule_id": "608.2",
+    "atom_type": "exception",
+    "section": "608",
+    "source": "CR",
+    "text": "608.2h If an effect requires information from the game (such as the number of creatures on the battlefield), the answer is determined only once, when the effect is applied. If the effect requires information from a specific object, including the source of the ability itself, the effect uses the current information of that object if it’s in the public zone it was expected to be in; if it’s no longer in that zone, or if the effect has moved it from a public zone to a hidden zone, the effect uses the object’s last known information. See rule 113.7a. If an ability states that an object does something, it’s the object as it exists—or as it most recently existed—that does it, not the ability.",
+    "tags": [
+      "resolution"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "608.2"
+    ]
+  },
+  {
+    "id": "cr:608.2i",
+    "rule_id": "608.2i",
+    "parent_rule_id": "608.2",
+    "atom_type": "exception",
+    "section": "608",
+    "source": "CR",
+    "text": "608.2i Some effects look back in time and require information about previous game states and actions rather than considering the current game state. If such an effect requires information from the game about an object or group of objects, and that effect is not taking any actions on those objects, they don’t need to be currently in the zone they were in at the time of that previous game state or action, nor do they need to currently meet the criteria described in the action, as long as they did so at the specified time. This is an exception to 608.2h.\nExample: A player attacks with Bear Cub. Later in the turn, an effect causes Bear Cub to become a noncreature permanent. The same player then casts Search Party Captain, a spell that says in part “This spell costs {1} less to cast for each creature you attacked with this turn.” That spell costs {1} less because the player attacked with a creature, even though the Bear Cub they attacked with is no longer a creature.",
+    "tags": [
+      "resolution"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "608.2"
+    ]
+  },
+  {
+    "id": "cr:608.2j",
+    "rule_id": "608.2j",
+    "parent_rule_id": "608.2",
+    "atom_type": "exception",
+    "section": "608",
+    "source": "CR",
+    "text": "608.2j If an effect refers to certain characteristics, it checks only for the value of the specified characteristics, regardless of any related ones an object may also have.\nExample: An effect that reads “Destroy all black creatures” destroys a white-and-black creature, but one that reads “Destroy all nonblack creatures” doesn’t.",
+    "tags": [
+      "resolution"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "608.2"
+    ]
+  },
+  {
+    "id": "cr:608.2k",
+    "rule_id": "608.2k",
+    "parent_rule_id": "608.2",
+    "atom_type": "exception",
+    "section": "608",
+    "source": "CR",
+    "text": "608.2k If an ability’s effect refers to a specific untargeted object that has been previously referred to by that ability’s cost or trigger condition, it still affects that object even if the object has changed characteristics.\nExample: Wall of Tears says “Whenever this creature blocks a creature, return that creature to its owner’s hand at end of combat.” If Wall of Tears blocks a creature, then that creature ceases to be a creature before the triggered ability resolves, the permanent will still be returned to its owner’s hand.",
+    "tags": [
+      "resolution"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "608.2"
+    ]
+  },
+  {
+    "id": "cr:608.2m",
+    "rule_id": "608.2m",
+    "parent_rule_id": "608.2",
+    "atom_type": "exception",
+    "section": "608",
+    "source": "CR",
+    "text": "608.2m If an instant spell, sorcery spell, or ability that can legally resolve leaves the stack once it starts to resolve, it will continue to resolve fully.",
+    "tags": [
+      "resolution"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "608.2"
+    ]
+  },
+  {
+    "id": "cr:608.2n",
+    "rule_id": "608.2n",
+    "parent_rule_id": "608.2",
+    "atom_type": "exception",
+    "section": "608",
+    "source": "CR",
+    "text": "608.2n As the final part of an instant or sorcery spell’s resolution, the spell is put into its owner’s graveyard. As the final part of an ability’s resolution, the ability is removed from the stack and ceases to exist.",
+    "tags": [
+      "resolution"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "608.2"
+    ]
+  },
+  {
+    "id": "cr:608.2p",
+    "rule_id": "608.2p",
+    "parent_rule_id": "608.2",
+    "atom_type": "exception",
+    "section": "608",
+    "source": "CR",
+    "text": "608.2p Once all possible steps described in 608.2c–n are completed, any abilities that trigger when that spell or ability resolves trigger.",
+    "tags": [
+      "resolution"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "608.2"
+    ]
+  },
+  {
+    "id": "cr:608.3",
+    "rule_id": "608.3",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "608",
+    "source": "CR",
+    "text": "608.3. If the object that’s resolving is a permanent spell, its resolution may involve several steps. The instructions in rules 608.3a and b are always performed first. Then one of the steps in rule 608.3c–e is performed, if appropriate.",
+    "tags": [
+      "resolution"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:608.3a",
+    "rule_id": "608.3a",
+    "parent_rule_id": "608.3",
+    "atom_type": "exception",
+    "section": "608",
+    "source": "CR",
+    "text": "608.3a If the object that’s resolving has no targets, it becomes a permanent and enters the battlefield under the control of the spell’s controller.",
+    "tags": [
+      "resolution"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "608.3"
+    ]
+  },
+  {
+    "id": "cr:608.3b",
+    "rule_id": "608.3b",
+    "parent_rule_id": "608.3",
+    "atom_type": "exception",
+    "section": "608",
+    "source": "CR",
+    "text": "608.3b If the object that’s resolving has a target, it checks whether the target is still legal, as described in 608.2b. If a spell with an illegal target is a bestowed Aura spell (see rule 702.103e) or a mutating creature spell (see rule 702.140b), it becomes a creature spell and will resolve as described in rule 608.3a. Otherwise, the spell doesn’t resolve. It is removed from the stack and put into its owner’s graveyard.",
+    "tags": [
+      "resolution"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "608.3"
+    ]
+  },
+  {
+    "id": "cr:608.3c",
+    "rule_id": "608.3c",
+    "parent_rule_id": "608.3",
+    "atom_type": "exception",
+    "section": "608",
+    "source": "CR",
+    "text": "608.3c If the object that’s resolving is an Aura spell, it becomes a permanent and is put onto the battlefield under the control of the spell’s controller attached to the player or object it was targeting.",
+    "tags": [
+      "resolution"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "608.3"
+    ]
+  },
+  {
+    "id": "cr:608.3d",
+    "rule_id": "608.3d",
+    "parent_rule_id": "608.3",
+    "atom_type": "exception",
+    "section": "608",
+    "source": "CR",
+    "text": "608.3d If the object that’s resolving is a mutating creature spell, the object representing that spell merges with the permanent it is targeting (see rule 729, “Merging with Permanents”).",
+    "tags": [
+      "resolution"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "608.3"
+    ]
+  },
+  {
+    "id": "cr:608.3e",
+    "rule_id": "608.3e",
+    "parent_rule_id": "608.3",
+    "atom_type": "exception",
+    "section": "608",
+    "source": "CR",
+    "text": "608.3e If a permanent spell resolves but its controller can’t put it onto the battlefield, that player puts it into its owner’s graveyard.\nExample: Worms of the Earth has the ability “Lands can’t enter the battlefield.” Clone says “You may have this creature enter as a copy of any creature on the battlefield.” If a player casts Clone and chooses to copy Dryad Arbor (a land creature) while Worms of the Earth is on the battlefield, Clone can’t enter the battlefield from the stack. It’s put into its owner’s graveyard.",
+    "tags": [
+      "resolution"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "608.3"
+    ]
+  },
+  {
+    "id": "cr:608.3f",
+    "rule_id": "608.3f",
+    "parent_rule_id": "608.3",
+    "atom_type": "exception",
+    "section": "608",
+    "source": "CR",
+    "text": "608.3f If the object that’s resolving is a copy of a permanent spell, it will become a token permanent as it is put onto the battlefield in any of the steps above. A token put onto the battlefield this way is no longer a copy of a spell and is not “created” for the purposes of any rules or effects that refer to creating a token.",
+    "tags": [
+      "resolution"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "608.3"
+    ]
+  },
+  {
+    "id": "cr:608.3g",
+    "rule_id": "608.3g",
+    "parent_rule_id": "608.3",
+    "atom_type": "exception",
+    "section": "608",
+    "source": "CR",
+    "text": "608.3g If the object that’s resolving has a static ability that functions on the stack and creates a delayed triggered ability, that delayed triggered ability is created as that permanent is put onto the battlefield in any of the steps above. (See rules 702.109, “Dash,” 702.152, “Blitz,” and 702.185, “Warp.”)",
+    "tags": [
+      "resolution"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "608.3"
+    ]
+  },
+  {
+    "id": "cr:609.1",
+    "rule_id": "609.1",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "609",
+    "source": "CR",
+    "text": "609.1. An effect is something that happens in the game as a result of a spell or ability. When a spell, activated ability, or triggered ability resolves, it may create one or more one-shot or continuous effects. Static abilities may create one or more continuous effects. Text itself is never an effect.",
+    "tags": [
+      "effects"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:609.2",
+    "rule_id": "609.2",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "609",
+    "source": "CR",
+    "text": "609.2. Effects apply only to permanents unless the instruction’s text states otherwise or they clearly can apply only to objects in one or more other zones.\nExample: An effect that changes all lands into creatures won’t alter land cards in players’ graveyards. But an effect that says spells cost more to cast will apply only to spells on the stack, since a spell is always on the stack while a player is casting it.",
+    "tags": [
+      "effects"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:609.3",
+    "rule_id": "609.3",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "609",
+    "source": "CR",
+    "text": "609.3. If an effect attempts to do something impossible, it does only as much as possible.\nExample: If a player is holding only one card, an effect that reads “Discard two cards” causes them to discard only that card. If an effect moves cards out of the library (as opposed to drawing), it moves as many as possible.",
+    "tags": [
+      "effects"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:609.4",
+    "rule_id": "609.4",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "609",
+    "source": "CR",
+    "text": "609.4. Some effects state that a player may do something “as though” some condition were true or a creature can do something “as though” some condition were true. This applies only to the stated effect. For purposes of that effect, treat the game exactly as if the stated condition were true. For all other purposes, treat the game normally.",
+    "tags": [
+      "effects"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:609.4a",
+    "rule_id": "609.4a",
+    "parent_rule_id": "609.4",
+    "atom_type": "exception",
+    "section": "609",
+    "source": "CR",
+    "text": "609.4a If two effects state that a player may (or a creature can) do the same thing “as though” different conditions were true, both conditions could apply. If one “as though” effect satisfies the requirements for another “as though” effect, then both effects will apply.\nExample: A player controls Vedalken Orrery, an artifact that says “You may cast spells as though they had flash.” That player casts Shaman’s Trance, an instant that says, in part, “You may play lands and cast spells from other players’ graveyards this turn as though those cards were in your graveyard.” The player may cast a sorcery with flashback from another player’s graveyard as though it were in that player’s graveyard and as though it had flash.",
+    "tags": [
+      "effects"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "609.4"
+    ]
+  },
+  {
+    "id": "cr:609.4b",
+    "rule_id": "609.4b",
+    "parent_rule_id": "609.4",
+    "atom_type": "exception",
+    "section": "609",
+    "source": "CR",
+    "text": "609.4b If an effect allows a player to spend mana “as though it were mana of any [type or color],” this affects only how the player may pay a cost. It doesn’t change that cost, and it doesn’t change what mana was actually spent to pay that cost. The same is true for effects that say “mana of any type can be spent.”",
+    "tags": [
+      "effects"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "609.4"
+    ]
+  },
+  {
+    "id": "cr:609.5",
+    "rule_id": "609.5",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "609",
+    "source": "CR",
+    "text": "609.5. If an effect could result in a tie, the text of the spell or ability that created the effect will specify what to do in the event of a tie. The Magic game has no default for ties.",
+    "tags": [
+      "effects"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:609.6",
+    "rule_id": "609.6",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "609",
+    "source": "CR",
+    "text": "609.6. Some continuous effects are replacement effects or prevention effects. See rules 614 and 615.",
+    "tags": [
+      "effects"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:609.7",
+    "rule_id": "609.7",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "609",
+    "source": "CR",
+    "text": "609.7. Some effects apply to damage from a source—for example, “The next time a red source of your choice would deal damage to you this turn, prevent that damage.”",
+    "tags": [
+      "effects"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:609.7a",
+    "rule_id": "609.7a",
+    "parent_rule_id": "609.7",
+    "atom_type": "exception",
+    "section": "609",
+    "source": "CR",
+    "text": "609.7a If an effect requires a player to choose a source of damage, they may choose a permanent; a spell on the stack (including a permanent spell); any object referred to by an object on the stack, by a replacement or prevention effect that’s waiting to apply, or by a delayed triggered ability that’s waiting to trigger (even if that object is no longer in the zone it used to be in); or a face-up object in the command zone. A source doesn’t need to be capable of dealing damage to be a legal choice. The source is chosen when the effect is created. If the player chooses a permanent, the effect will apply to the next damage dealt by that permanent, regardless of whether it’s combat damage or damage dealt as the result of a spell or ability. If the player chooses a permanent spell, the effect will apply to any damage dealt by that spell and any damage dealt by the permanent that spell becomes when it resolves.",
+    "tags": [
+      "effects"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "609.7"
+    ]
+  },
+  {
+    "id": "cr:609.7b",
+    "rule_id": "609.7b",
+    "parent_rule_id": "609.7",
+    "atom_type": "exception",
+    "section": "609",
+    "source": "CR",
+    "text": "609.7b Some effects from resolved spells and abilities prevent or replace damage from sources with certain properties, such as a creature or a source of a particular color. When the source would deal damage, the “shield” rechecks the source’s properties. If the properties no longer match, the damage isn’t prevented or replaced. If for any reason the shield prevents no damage or replaces no damage, the shield isn’t used up.",
+    "tags": [
+      "effects"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "609.7"
+    ]
+  },
+  {
+    "id": "cr:609.7c",
+    "rule_id": "609.7c",
+    "parent_rule_id": "609.7",
+    "atom_type": "exception",
+    "section": "609",
+    "source": "CR",
+    "text": "609.7c Some effects from static abilities prevent or replace damage from sources with certain properties. For these effects, the prevention or replacement applies to sources that are permanents with that property and to any sources that aren’t on the battlefield that have that property.",
+    "tags": [
+      "effects"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "609.7"
+    ]
+  },
+  {
+    "id": "cr:610.1",
+    "rule_id": "610.1",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "610",
+    "source": "CR",
+    "text": "610.1. A one-shot effect does something just once and doesn’t have a duration. Examples include dealing damage, destroying a permanent, creating a token, and moving an object from one zone to another.",
+    "tags": [
+      "one_shot_effects"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:610.2",
+    "rule_id": "610.2",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "610",
+    "source": "CR",
+    "text": "610.2. Some one-shot effects create a delayed triggered ability, which instructs a player to do something later in the game (usually at a specific time) rather than as the spell or ability that’s creating the one-shot effect resolves. See rule 603.7.",
+    "tags": [
+      "one_shot_effects"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:610.3",
+    "rule_id": "610.3",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "610",
+    "source": "CR",
+    "text": "610.3. Some one-shot effects cause an object to change zones “until” a specified event occurs. A second one-shot effect is created immediately after the specified event. This second one-shot effect returns the object to its previous zone.",
+    "tags": [
+      "one_shot_effects"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:610.3a",
+    "rule_id": "610.3a",
+    "parent_rule_id": "610.3",
+    "atom_type": "exception",
+    "section": "610",
+    "source": "CR",
+    "text": "610.3a If a resolving spell or activated ability creates the initial one-shot effect that causes the object to change zones, and the specified event has already occurred before that one-shot effect would occur but after that spell or ability was put onto the stack, the object doesn’t move.",
+    "tags": [
+      "one_shot_effects"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "610.3"
+    ]
+  },
+  {
+    "id": "cr:610.3b",
+    "rule_id": "610.3b",
+    "parent_rule_id": "610.3",
+    "atom_type": "exception",
+    "section": "610",
+    "source": "CR",
+    "text": "610.3b If a resolving triggered ability creates the initial one-shot effect that causes the object to change zones, and the specified event has already occurred before that one-shot effect would occur but after that ability triggered, the object doesn’t move.",
+    "tags": [
+      "one_shot_effects"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "610.3"
+    ]
+  },
+  {
+    "id": "cr:610.3c",
+    "rule_id": "610.3c",
+    "parent_rule_id": "610.3",
+    "atom_type": "exception",
+    "section": "610",
+    "source": "CR",
+    "text": "610.3c An object returned to the battlefield this way returns under its owner’s control unless otherwise specified.",
+    "tags": [
+      "one_shot_effects"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "610.3"
+    ]
+  },
+  {
+    "id": "cr:610.3d",
+    "rule_id": "610.3d",
+    "parent_rule_id": "610.3",
+    "atom_type": "exception",
+    "section": "610",
+    "source": "CR",
+    "text": "610.3d If multiple one-shot effects are created this way immediately after one or more simultaneous events, those one-shot effects are also simultaneous.\nExample: Two Banisher Priests have each exiled a card. All creatures are destroyed at the same time by Day of Judgment. The two exiled cards are returned to the battlefield at the same time.",
+    "tags": [
+      "one_shot_effects"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "610.3"
+    ]
+  },
+  {
+    "id": "cr:610.4",
+    "rule_id": "610.4",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "610",
+    "source": "CR",
+    "text": "610.4. Some one-shot effects cause a permanent to phase out “until” a specified event occurs. A second one-shot effect is created immediately after the specified event. This second one-shot effect causes the permanent to phase in.",
+    "tags": [
+      "one_shot_effects"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:610.4a",
+    "rule_id": "610.4a",
+    "parent_rule_id": "610.4",
+    "atom_type": "exception",
+    "section": "610",
+    "source": "CR",
+    "text": "610.4a A permanent phased out this way doesn’t phase in as a result of the turn-based action during a player’s untap step (see rule 502.1). Other effects may cause it to phase in. If a permanent phased out this way phases in due to another effect, the second one-shot effect doesn’t happen, even if that permanent has phased out again.",
+    "tags": [
+      "one_shot_effects"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "610.4"
+    ]
+  },
+  {
+    "id": "cr:610.4b",
+    "rule_id": "610.4b",
+    "parent_rule_id": "610.4",
+    "atom_type": "exception",
+    "section": "610",
+    "source": "CR",
+    "text": "610.4b If a resolving spell or activated ability creates the initial one-shot effect that causes the permanent to phase out, and the specified event has already occurred before that one-shot effect would occur but after that spell or ability was put onto the stack, the permanent doesn’t phase out.",
+    "tags": [
+      "one_shot_effects"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "610.4"
+    ]
+  },
+  {
+    "id": "cr:610.4c",
+    "rule_id": "610.4c",
+    "parent_rule_id": "610.4",
+    "atom_type": "exception",
+    "section": "610",
+    "source": "CR",
+    "text": "610.4c If a resolving triggered ability creates the initial one-shot effect that causes the permanent to phase out, and the specified event has already occurred before that one-shot effect would occur but after that ability triggered, the permanent doesn’t phase out.",
+    "tags": [
+      "one_shot_effects"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "610.4"
+    ]
+  },
+  {
+    "id": "cr:610.4d",
+    "rule_id": "610.4d",
+    "parent_rule_id": "610.4",
+    "atom_type": "exception",
+    "section": "610",
+    "source": "CR",
+    "text": "610.4d If multiple one-shot effects are created this way immediately after one or more simultaneous events, those one-shot effects are also simultaneous.",
+    "tags": [
+      "one_shot_effects"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "610.4"
+    ]
+  },
+  {
+    "id": "cr:611.1",
+    "rule_id": "611.1",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "611",
+    "source": "CR",
+    "text": "611.1. A continuous effect modifies characteristics of objects, modifies control of objects, or affects players or the rules of the game, for a fixed or indefinite period.",
+    "tags": [
+      "continuous_effects"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:611.2",
+    "rule_id": "611.2",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "611",
+    "source": "CR",
+    "text": "611.2. A continuous effect may be generated by the resolution of a spell or ability.",
+    "tags": [
+      "continuous_effects"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:611.2a",
+    "rule_id": "611.2a",
+    "parent_rule_id": "611.2",
+    "atom_type": "exception",
+    "section": "611",
+    "source": "CR",
+    "text": "611.2a A continuous effect generated by the resolution of a spell or ability lasts as long as stated by the spell or ability creating it (such as “until end of turn”). If no duration is stated, it lasts until the end of the game.",
+    "tags": [
+      "continuous_effects"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "611.2"
+    ]
+  },
+  {
+    "id": "cr:611.2b",
+    "rule_id": "611.2b",
+    "parent_rule_id": "611.2",
+    "atom_type": "exception",
+    "section": "611",
+    "source": "CR",
+    "text": "611.2b Some continuous effects generated by the resolution of a spell or ability have durations worded “for as long as . . . .” If the “for as long as” duration never starts, the effect does nothing. Similarly, if that duration ends before the moment the effect would first be applied and doesn’t begin again during that spell or ability’s resolution, the effect does nothing. It doesn’t start and immediately stop again, and it doesn’t last forever.\nExample: Master Thief has the ability “When this creature enters, gain control of target artifact for as long as you control this creature.” If you lose control of Master Thief before the ability resolves, it does nothing, because its duration—as long as you control Master Thief—was over before the effect began.",
+    "tags": [
+      "continuous_effects"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "611.2"
+    ]
+  },
+  {
+    "id": "cr:611.2c",
+    "rule_id": "611.2c",
+    "parent_rule_id": "611.2",
+    "atom_type": "exception",
+    "section": "611",
+    "source": "CR",
+    "text": "611.2c If a continuous effect generated by the resolution of a spell or ability modifies the characteristics or changes the controller of any objects, the set of objects it affects is determined when that continuous effect begins. After that point, the set won’t change. (Note that this works differently than a continuous effect from a static ability.) A continuous effect generated by the resolution of a spell or ability that doesn’t modify the characteristics or change the controller of any objects modifies the rules of the game, so it can affect objects that weren’t affected when that continuous effect began. If a single continuous effect has parts that modify the characteristics or changes the controller of any objects and other parts that don’t, the set of objects each part applies to is determined independently.\nExample: An effect that reads “All white creatures get +1/+1 until end of turn” gives the bonus to all permanents that are white creatures when the spell or ability resolves—even if they change color later—and doesn’t affect those that enter the battlefield or turn white afterward.\nExample: An effect that reads “Prevent all damage creatures would deal this turn” doesn’t modify any object’s characteristics, so it’s modifying the rules of the game. That means the effect will apply even to damage from creatures that weren’t on the battlefield when the continuous effect began. It also affects damage from permanents that become creatures later in the turn.",
+    "tags": [
+      "continuous_effects"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "611.2"
+    ]
+  },
+  {
+    "id": "cr:611.2d",
+    "rule_id": "611.2d",
+    "parent_rule_id": "611.2",
+    "atom_type": "exception",
+    "section": "611",
+    "source": "CR",
+    "text": "611.2d If a resolving spell or ability that creates a continuous effect contains a variable such as X, the value of that variable is determined only once, on resolution. See rule 608.2h.",
+    "tags": [
+      "continuous_effects"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "611.2"
+    ]
+  },
+  {
+    "id": "cr:611.2e",
+    "rule_id": "611.2e",
+    "parent_rule_id": "611.2",
+    "atom_type": "exception",
+    "section": "611",
+    "source": "CR",
+    "text": "611.2e If a resolving spell or ability both puts a nontoken permanent onto the battlefield and creates a continuous effect stating that the permanent “is [characteristic],” that it “has [characteristic],” or that it doesn’t have a particular characteristic, that continuous effect applies simultaneously with the permanent entering the battlefield. This characteristic is usually a color or a creature type. If the continuous effect says the permanent “becomes [characteristic]” or “gains [an ability],” that effect applies after the permanent is on the battlefield.\nExample: Arbiter of the Ideal puts an artifact, creature, or land card onto the battlefield and says, in part, “That permanent is an enchantment in addition to its other types.” An ability that triggers whenever an enchantment enters the battlefield would trigger. The permanent doesn’t enter the battlefield and then become an enchantment.",
+    "tags": [
+      "continuous_effects"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "611.2"
+    ]
+  },
+  {
+    "id": "cr:611.2f",
+    "rule_id": "611.2f",
+    "parent_rule_id": "611.2",
+    "atom_type": "exception",
+    "section": "611",
+    "source": "CR",
+    "text": "611.2f Some spells and abilities generate a continuous effect that modifies the characteristics of the next spell a player casts, the next spell that fulfills certain conditions a player casts during some duration, or similar. These effects do not begin immediately. Rather, they begin to apply at the time that player next puts an appropriate spell on the stack, and they apply to that spell. See rule 601.2a.",
+    "tags": [
+      "continuous_effects"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "611.2"
+    ]
+  },
+  {
+    "id": "cr:611.3",
+    "rule_id": "611.3",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "611",
+    "source": "CR",
+    "text": "611.3. A continuous effect may be generated by the static ability of an object.",
+    "tags": [
+      "continuous_effects"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:611.3a",
+    "rule_id": "611.3a",
+    "parent_rule_id": "611.3",
+    "atom_type": "exception",
+    "section": "611",
+    "source": "CR",
+    "text": "611.3a A continuous effect generated by a static ability isn’t “locked in”; it applies at any given moment to whatever its text indicates.",
+    "tags": [
+      "continuous_effects"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "611.3"
+    ]
+  },
+  {
+    "id": "cr:611.3b",
+    "rule_id": "611.3b",
+    "parent_rule_id": "611.3",
+    "atom_type": "exception",
+    "section": "611",
+    "source": "CR",
+    "text": "611.3b The effect applies at all times that the permanent generating it is on the battlefield or the object generating it is in the appropriate zone.\nExample: A permanent with the static ability “All white creatures get +1/+1” generates an effect that continuously gives +1/+1 to each white creature on the battlefield. If a creature becomes white, it gets this bonus; a creature that stops being white loses it.",
+    "tags": [
+      "continuous_effects"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "611.3"
+    ]
+  },
+  {
+    "id": "cr:611.3c",
+    "rule_id": "611.3c",
+    "parent_rule_id": "611.3",
+    "atom_type": "exception",
+    "section": "611",
+    "source": "CR",
+    "text": "611.3c Continuous effects that modify characteristics of permanents do so simultaneously with the permanent entering the battlefield. They don’t wait until the permanent is on the battlefield and then change it. Because such effects apply as the permanent enters the battlefield, they are applied before determining whether the permanent will cause an ability to trigger when it enters the battlefield.\nExample: A permanent with the static ability “All white creatures get +1/+1” is on the battlefield. A creature spell that would normally create a 1/1 white creature instead creates a 2/2 white creature. The creature doesn’t enter the battlefield as 1/1 and then change to 2/2.",
+    "tags": [
+      "continuous_effects"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "611.3"
+    ]
+  },
+  {
+    "id": "cr:611.3d",
+    "rule_id": "611.3d",
+    "parent_rule_id": "611.3",
+    "atom_type": "exception",
+    "section": "611",
+    "source": "CR",
+    "text": "611.3d Continuous effects from static abilities may allow a player to play a land or cast a permanent spell, or may grant an ability to a permanent spell or card that allows it to be cast. If the effect also grants that object an ability that functions only on the battlefield, that ability lasts as long as stated by the effect granting that permission or ability. If no duration is stated, it lasts until the end of the game. This is an exception to rules 611.3a–b.",
+    "tags": [
+      "continuous_effects"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "611.3"
+    ]
+  },
+  {
+    "id": "cr:612.1",
+    "rule_id": "612.1",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "612",
+    "source": "CR",
+    "text": "612.1. Some continuous effects change an object’s text. This can apply to any words or symbols printed on that object, but generally affects only that object’s rules text (which appears in its text box) and/or the text that appears in its type line. Such an effect is a text-changing effect.",
+    "tags": [
+      "text_changing_effects"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:612.2",
+    "rule_id": "612.2",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "612",
+    "source": "CR",
+    "text": "612.2. A text-changing effect changes only those words that are used in the correct way (for example, a Magic color word being used as a color word, a land type word used as a land type, or a creature type word used as a creature type). An effect that changes a color word or a subtype can’t change a card name, even if that name contains a word or a series of letters that is the same as a Magic color word, basic land type, or creature type.",
+    "tags": [
+      "text_changing_effects"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:612.2a",
+    "rule_id": "612.2a",
+    "parent_rule_id": "612.2",
+    "atom_type": "exception",
+    "section": "612",
+    "source": "CR",
+    "text": "612.2a Most spells and abilities that create creature tokens use creature types to define both the creature types and the names of the tokens. A text-changing effect that affects such a spell or an object with such an ability can change these words because they’re being used as creature types, even though they’re also being used as names.",
+    "tags": [
+      "text_changing_effects"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "612.2"
+    ]
+  },
+  {
+    "id": "cr:612.3",
+    "rule_id": "612.3",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "612",
+    "source": "CR",
+    "text": "612.3. Effects that add or remove abilities don’t change the text of the objects they affect, so any abilities that are granted to an object can’t be modified by text-changing effects that affect that object.",
+    "tags": [
+      "text_changing_effects"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:612.4",
+    "rule_id": "612.4",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "612",
+    "source": "CR",
+    "text": "612.4. A token’s subtypes and rules text are defined by the spell or ability that created the token. A text-changing effect that affects a token can change these characteristics.",
+    "tags": [
+      "text_changing_effects"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:612.5",
+    "rule_id": "612.5",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "612",
+    "source": "CR",
+    "text": "612.5. One card (Exchange of Words) instructs a player to exchange the text boxes of two objects. This replaces all of the rules text of each object with the rules text of the other object. (In games involving certain cards that aren’t covered by these rules, other elements of the text box may also be exchanged. See rule 100.7.)",
+    "tags": [
+      "text_changing_effects"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:612.6",
+    "rule_id": "612.6",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "612",
+    "source": "CR",
+    "text": "612.6. One card (Volrath’s Shapeshifter) states that an object has the “full text” of another object. This changes not just the text that appears in the object’s text box and type line, but also changes the text that represents its name, mana cost, color indicator, power, and toughness.",
+    "tags": [
+      "text_changing_effects"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:612.7",
+    "rule_id": "612.7",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "612",
+    "source": "CR",
+    "text": "612.7. One card (Spy Kit) states that an object has “all names of nonlegendary creature cards.” This changes the text that represents the object’s name. That object has the name of each nonlegendary creature card in the Oracle card reference. (See rule 108.1.)",
+    "tags": [
+      "text_changing_effects"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:612.8",
+    "rule_id": "612.8",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "612",
+    "source": "CR",
+    "text": "612.8. Some cards create a continuous effect that sets the name of an object. This changes the text that represents the object’s name. That object loses any names it had and has only the specified name.",
+    "tags": [
+      "text_changing_effects"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:612.9",
+    "rule_id": "612.9",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "612",
+    "source": "CR",
+    "text": "612.9. A name sticker on a permanent or on a card not on the battlefield creates a continuous effect that adds a word to the text that represents the object’s name. (See rule 123.6.)",
+    "tags": [
+      "text_changing_effects"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:612.10",
+    "rule_id": "612.10",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "612",
+    "source": "CR",
+    "text": "612.10. A splice ability changes a spell’s text by adding the rules text of the card with splice to the spell, following that spell’s own rules text. It doesn’t modify or replace any of that spell’s own text. (See rule 702.47, “Splice.”)",
+    "tags": [
+      "text_changing_effects"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:613.1",
+    "rule_id": "613.1",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "613",
+    "source": "CR",
+    "text": "613.1. The values of an object’s characteristics are determined by starting with the actual object. For a card, that means the values of the characteristics printed on that card. For a token or a copy of a spell or card, that means the values of the characteristics defined by the effect that created it. Then all applicable continuous effects are applied in a series of layers in the following order:",
+    "tags": [
+      "continuous_effects",
+      "layers"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:613.1a",
+    "rule_id": "613.1a",
+    "parent_rule_id": "613.1",
+    "atom_type": "exception",
+    "section": "613",
+    "source": "CR",
+    "text": "613.1a Layer 1: Rules and effects that modify copiable values are applied.",
+    "tags": [
+      "continuous_effects",
+      "layers"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "613.1"
+    ]
+  },
+  {
+    "id": "cr:613.1b",
+    "rule_id": "613.1b",
+    "parent_rule_id": "613.1",
+    "atom_type": "exception",
+    "section": "613",
+    "source": "CR",
+    "text": "613.1b Layer 2: Control-changing effects are applied.",
+    "tags": [
+      "continuous_effects",
+      "layers"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "613.1"
+    ]
+  },
+  {
+    "id": "cr:613.1c",
+    "rule_id": "613.1c",
+    "parent_rule_id": "613.1",
+    "atom_type": "exception",
+    "section": "613",
+    "source": "CR",
+    "text": "613.1c Layer 3: Text-changing effects are applied. See rule 612, “Text-Changing Effects.”",
+    "tags": [
+      "continuous_effects",
+      "layers"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "613.1"
+    ]
+  },
+  {
+    "id": "cr:613.1d",
+    "rule_id": "613.1d",
+    "parent_rule_id": "613.1",
+    "atom_type": "exception",
+    "section": "613",
+    "source": "CR",
+    "text": "613.1d Layer 4: Type-changing effects are applied. These include effects that change an object’s card type, subtype, and/or supertype.",
+    "tags": [
+      "continuous_effects",
+      "layers"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "613.1"
+    ]
+  },
+  {
+    "id": "cr:613.1e",
+    "rule_id": "613.1e",
+    "parent_rule_id": "613.1",
+    "atom_type": "exception",
+    "section": "613",
+    "source": "CR",
+    "text": "613.1e Layer 5: Color-changing effects are applied.",
+    "tags": [
+      "continuous_effects",
+      "layers"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "613.1"
+    ]
+  },
+  {
+    "id": "cr:613.1f",
+    "rule_id": "613.1f",
+    "parent_rule_id": "613.1",
+    "atom_type": "exception",
+    "section": "613",
+    "source": "CR",
+    "text": "613.1f Layer 6: Ability-adding effects, keyword counters, ability-removing effects, and effects that say an object can’t have an ability are applied.",
+    "tags": [
+      "continuous_effects",
+      "layers"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "613.1"
+    ]
+  },
+  {
+    "id": "cr:613.1g",
+    "rule_id": "613.1g",
+    "parent_rule_id": "613.1",
+    "atom_type": "exception",
+    "section": "613",
+    "source": "CR",
+    "text": "613.1g Layer 7: Power- and/or toughness-changing effects are applied.",
+    "tags": [
+      "continuous_effects",
+      "layers"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "613.1"
+    ]
+  },
+  {
+    "id": "cr:613.2",
+    "rule_id": "613.2",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "613",
+    "source": "CR",
+    "text": "613.2. Within layer 1, apply effects in a series of sublayers in the order described below. Within each sublayer, apply effects in timestamp order (see rule 613.7). Note that dependency may alter the order in which effects are applied within a sublayer. (See rule 613.8.)",
+    "tags": [
+      "continuous_effects",
+      "layers"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:613.2a",
+    "rule_id": "613.2a",
+    "parent_rule_id": "613.2",
+    "atom_type": "exception",
+    "section": "613",
+    "source": "CR",
+    "text": "613.2a Layer 1a: Copiable effects are applied. This includes copy effects (see rule 707, “Copying Objects”) and changes to an object’s characteristics determined by merging an object with a permanent (see rule 729, “Merging with Permanents”). “As . . . enters” and “as . . . is turned face up” abilities generate copiable effects if they set power and toughness, even if they also define other characteristics.",
+    "tags": [
+      "continuous_effects",
+      "layers"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "613.2"
+    ]
+  },
+  {
+    "id": "cr:613.2b",
+    "rule_id": "613.2b",
+    "parent_rule_id": "613.2",
+    "atom_type": "exception",
+    "section": "613",
+    "source": "CR",
+    "text": "613.2b Layer 1b: Face-down spells and permanents have their characteristics modified as defined in rule 708.2.",
+    "tags": [
+      "continuous_effects",
+      "layers"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "613.2"
+    ]
+  },
+  {
+    "id": "cr:613.2c",
+    "rule_id": "613.2c",
+    "parent_rule_id": "613.2",
+    "atom_type": "exception",
+    "section": "613",
+    "source": "CR",
+    "text": "613.2c After all rules and effects in layer 1 have been applied, the object’s characteristics are its copiable values. (See rule 707.2.)",
+    "tags": [
+      "continuous_effects",
+      "layers"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "613.2"
+    ]
+  },
+  {
+    "id": "cr:613.3",
+    "rule_id": "613.3",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "613",
+    "source": "CR",
+    "text": "613.3. Within layers 2–6, apply effects from characteristic-defining abilities first (see rule 604.3), then all other effects in timestamp order (see rule 613.7). Note that dependency may alter the order in which effects are applied within a layer. (See rule 613.8.)",
+    "tags": [
+      "continuous_effects",
+      "layers"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:613.4",
+    "rule_id": "613.4",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "613",
+    "source": "CR",
+    "text": "613.4. Within layer 7, apply effects in a series of sublayers in the order described below. Within each sublayer, apply effects in timestamp order. (See rule 613.7.) Note that dependency may alter the order in which effects are applied within a sublayer. (See rule 613.8.)",
+    "tags": [
+      "continuous_effects",
+      "layers"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:613.4a",
+    "rule_id": "613.4a",
+    "parent_rule_id": "613.4",
+    "atom_type": "exception",
+    "section": "613",
+    "source": "CR",
+    "text": "613.4a Layer 7a: Effects from characteristic-defining abilities that define power and/or toughness are applied. See rule 604.3.",
+    "tags": [
+      "continuous_effects",
+      "layers"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "613.4"
+    ]
+  },
+  {
+    "id": "cr:613.4b",
+    "rule_id": "613.4b",
+    "parent_rule_id": "613.4",
+    "atom_type": "exception",
+    "section": "613",
+    "source": "CR",
+    "text": "613.4b Layer 7b: Effects that set power and/or toughness to a specific number or value are applied. Effects that refer to the base power and/or toughness of a creature apply in this layer.",
+    "tags": [
+      "continuous_effects",
+      "layers"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "613.4"
+    ]
+  },
+  {
+    "id": "cr:613.4c",
+    "rule_id": "613.4c",
+    "parent_rule_id": "613.4",
+    "atom_type": "exception",
+    "section": "613",
+    "source": "CR",
+    "text": "613.4c Layer 7c: Effects and counters that modify power and/or toughness (but don’t set power and/or toughness to a specific number or value) are applied.",
+    "tags": [
+      "continuous_effects",
+      "layers"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "613.4"
+    ]
+  },
+  {
+    "id": "cr:613.4d",
+    "rule_id": "613.4d",
+    "parent_rule_id": "613.4",
+    "atom_type": "exception",
+    "section": "613",
+    "source": "CR",
+    "text": "613.4d Layer 7d: Effects that switch a creature’s power and toughness are applied. Such effects take the value of power and apply it to the creature’s toughness, and take the value of toughness and apply it to the creature’s power.\nExample: A 1/3 creature is given +0/+1 by an effect. Then another effect switches the creature’s power and toughness. Its new power and toughness is 4/1. A new effect gives the creature +5/+0. Its “unswitched” power and toughness would be 6/4, so its actual power and toughness is 4/6.\nExample: A 1/3 creature is given +0/+1 by an effect. Then another effect switches the creature’s power and toughness. Its new power and toughness is 4/1. If the +0/+1 effect ends before the switch effect ends, the creature becomes 3/1.\nExample: A 1/3 creature is given +0/+1 by an effect. Then another effect switches the creature’s power and toughness. Then another effect switches its power and toughness again. The two switches essentially cancel each other, and the creature becomes 1/4.",
+    "tags": [
+      "continuous_effects",
+      "layers"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "613.4"
+    ]
+  },
+  {
+    "id": "cr:613.5",
+    "rule_id": "613.5",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "613",
+    "source": "CR",
+    "text": "613.5. The application of continuous effects as described by the layer system is continually and automatically performed by the game. All resulting changes to an object’s characteristics are instantaneous.\nExample: Honor of the Pure is an enchantment that reads “White creatures you control get +1/+1.” Honor of the Pure and a 2/2 black creature are on the battlefield under your control. If an effect then turns the creature white (layer 5), it gets +1/+1 from Honor of the Pure (layer 7c), becoming 3/3. If the creature’s color is later changed to red (layer 5), Honor of the Pure’s effect stops applying to it, and it will return to being 2/2.\nExample: Gray Ogre, a 2/2 creature, is on the battlefield. An effect puts a +1/+1 counter on it (layer 7c), making it 3/3. A spell targeting it that says “Target creature gets +4/+4 until end of turn” resolves (layer 7c), making it 7/7. An enchantment that says “Creatures you control get +0/+2” enters the battlefield (layer 7c), making it 7/9. An effect that says “Target creature becomes 0/1 until end of turn” is applied to it (layer 7b), making it 5/8 (0/1, with +4/+4 from the resolved spell, +0/+2 from the enchantment, and +1/+1 from the counter).",
+    "tags": [
+      "continuous_effects",
+      "layers"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:613.6",
+    "rule_id": "613.6",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "613",
+    "source": "CR",
+    "text": "613.6. If an effect should be applied in different layers and/or sublayers, the parts of the effect each apply in their appropriate ones. If an effect starts to apply in one layer and/or sublayer, it will continue to be applied to the same set of objects in each other applicable layer and/or sublayer, even if the ability generating the effect is removed during this process.\nExample: An effect that reads “This creature gets +1/+1 and becomes the color of your choice until end of turn” is both a power- and toughness-changing effect and a color-changing effect. The “becomes the color of your choice” part is applied in layer 5, and then the “gets +1/+1” part is applied in layer 7c.\nExample: Act of Treason has an effect that reads “Gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn.” This is both a control-changing effect and an effect that adds an ability to an object. The “gain control” part is applied in layer 2, and then the “it gains haste” part is applied in layer 6.\nExample: An effect that reads “All noncreature artifacts become 2/2 artifact creatures until end of turn” is both a type-changing effect and a power- and toughness-setting effect. The type-changing effect is applied to all noncreature artifacts in layer 4 and the power- and toughness-setting effect is applied to those same permanents in layer 7b, even though those permanents aren’t noncreature artifacts by then.\nExample: Svogthos, the Restless Tomb, is on the battlefield. An effect that says “Until end of turn, target land becomes a 3/3 creature that’s still a land” is applied to it (layers 4 and 7b). An effect that says “Target creature gets +1/+1 until end of turn” is applied to it (layer 7c), making it a 4/4 land creature. Then while you have ten creature cards in your graveyard, you activate Svogthos’s ability: “Until end of turn, this land becomes a black and green Plant Zombie creature with ‘This creature’s power and toughness are each equal to the number of creature cards in your graveyard.’ It’s still a land.” (layers 4, 5, and 7b). It becomes an 11/11 land creature. If a creature card enters or leaves your graveyard, Svogthos’s power and toughness will be modified accordingly. If the first effect is applied to it again, it will become a 4/4 land creature again.",
+    "tags": [
+      "continuous_effects",
+      "layers"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:613.7",
+    "rule_id": "613.7",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "613",
+    "source": "CR",
+    "text": "613.7. Within a layer or sublayer, determining which order effects are applied in is usually done using a timestamp system. An effect with an earlier timestamp is applied before an effect with a later timestamp.",
+    "tags": [
+      "continuous_effects",
+      "layers"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:613.7a",
+    "rule_id": "613.7a",
+    "parent_rule_id": "613.7",
+    "atom_type": "exception",
+    "section": "613",
+    "source": "CR",
+    "text": "613.7a A continuous effect generated by a static ability has the same timestamp as the object the static ability is on, or the timestamp of the effect that created the ability, whichever is later. If the effect that created the ability has the later timestamp and the object the ability is on receives a new timestamp, each continuous effect generated by static abilities of that object receives a new timestamp as well, but the relative order of those timestamps remains the same.\nExample: Rune of Flight is an Aura that grants enchanted Equipment “Equipped creature has flying.” A player attaches Rune of Flight to Colossus Hammer, an Equipment with “Equipped creature gets +10/+10 and loses flying.” The ability granted by Rune of Flight shares Rune of Flight’s timestamp because it is later than Colossus Hammer’s timestamp. If Colossus Hammer becomes attached to a creature, both of its abilities receive new timestamps (see rule 613.7e), but the relative order of those timestamps remains the same.",
+    "tags": [
+      "continuous_effects",
+      "layers"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "613.7"
+    ]
+  },
+  {
+    "id": "cr:613.7b",
+    "rule_id": "613.7b",
+    "parent_rule_id": "613.7",
+    "atom_type": "exception",
+    "section": "613",
+    "source": "CR",
+    "text": "613.7b A continuous effect generated by the resolution of a spell or ability receives a timestamp at the time it’s created.",
+    "tags": [
+      "continuous_effects",
+      "layers"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "613.7"
+    ]
+  },
+  {
+    "id": "cr:613.7c",
+    "rule_id": "613.7c",
+    "parent_rule_id": "613.7",
+    "atom_type": "exception",
+    "section": "613",
+    "source": "CR",
+    "text": "613.7c Each counter receives a timestamp as it’s put on an object or player. If that object or player already has a counter of that kind on it, each counter of that kind receives a new timestamp identical to that of the new counter.",
+    "tags": [
+      "continuous_effects",
+      "layers"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "613.7"
+    ]
+  },
+  {
+    "id": "cr:613.7d",
+    "rule_id": "613.7d",
+    "parent_rule_id": "613.7",
+    "atom_type": "exception",
+    "section": "613",
+    "source": "CR",
+    "text": "613.7d An object receives a timestamp at the time it enters a zone.",
+    "tags": [
+      "continuous_effects",
+      "layers"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "613.7"
+    ]
+  },
+  {
+    "id": "cr:613.7e",
+    "rule_id": "613.7e",
+    "parent_rule_id": "613.7",
+    "atom_type": "exception",
+    "section": "613",
+    "source": "CR",
+    "text": "613.7e An Aura, Equipment, or Fortification receives a new timestamp each time it becomes attached to an object or player.",
+    "tags": [
+      "continuous_effects",
+      "layers"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "613.7"
+    ]
+  },
+  {
+    "id": "cr:613.7f",
+    "rule_id": "613.7f",
+    "parent_rule_id": "613.7",
+    "atom_type": "exception",
+    "section": "613",
+    "source": "CR",
+    "text": "613.7f A permanent receives a new timestamp each time it turns face up or face down.",
+    "tags": [
+      "continuous_effects",
+      "layers"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "613.7"
+    ]
+  },
+  {
+    "id": "cr:613.7g",
+    "rule_id": "613.7g",
+    "parent_rule_id": "613.7",
+    "atom_type": "exception",
+    "section": "613",
+    "source": "CR",
+    "text": "613.7g A double-faced permanent receives a new timestamp each time it transforms or converts.",
+    "tags": [
+      "continuous_effects",
+      "layers"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "613.7"
+    ]
+  },
+  {
+    "id": "cr:613.7h",
+    "rule_id": "613.7h",
+    "parent_rule_id": "613.7",
+    "atom_type": "exception",
+    "section": "613",
+    "source": "CR",
+    "text": "613.7h A face-up plane card, phenomenon card, or scheme card receives a timestamp at the time it’s turned face up.",
+    "tags": [
+      "continuous_effects",
+      "layers"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "613.7"
+    ]
+  },
+  {
+    "id": "cr:613.7i",
+    "rule_id": "613.7i",
+    "parent_rule_id": "613.7",
+    "atom_type": "exception",
+    "section": "613",
+    "source": "CR",
+    "text": "613.7i A face-up vanguard card receives a timestamp at the beginning of the game.",
+    "tags": [
+      "continuous_effects",
+      "layers"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "613.7"
+    ]
+  },
+  {
+    "id": "cr:613.7j",
+    "rule_id": "613.7j",
+    "parent_rule_id": "613.7",
+    "atom_type": "exception",
+    "section": "613",
+    "source": "CR",
+    "text": "613.7j A conspiracy card receives a timestamp at the beginning of the game. If it’s face down, it receives a new timestamp at the time it turns face up.",
+    "tags": [
+      "continuous_effects",
+      "layers"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "613.7"
+    ]
+  },
+  {
+    "id": "cr:613.7k",
+    "rule_id": "613.7k",
+    "parent_rule_id": "613.7",
+    "atom_type": "exception",
+    "section": "613",
+    "source": "CR",
+    "text": "613.7k A sticker receives a new timestamp each time it’s put on an object. If the object a sticker is on receives a new timestamp, the sticker receives a new timestamp immediately after that one. If the object a sticker is on becomes part of a merged permanent on the battlefield, the sticker receives a new timestamp at that time. If an object has more than one sticker on it as it enters a zone or becomes part of a merged permanent, the relative timestamp order of those stickers remains unchanged.",
+    "tags": [
+      "continuous_effects",
+      "layers"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "613.7"
+    ]
+  },
+  {
+    "id": "cr:613.7m",
+    "rule_id": "613.7m",
+    "parent_rule_id": "613.7",
+    "atom_type": "exception",
+    "section": "613",
+    "source": "CR",
+    "text": "613.7m If two or more objects would receive a timestamp simultaneously, such as by entering a zone simultaneously or becoming attached simultaneously, their relative timestamps are determined in APNAP order (see rule 101.4). Objects controlled by the active player (or owned by the active player, if they have no controller) have an earlier relative timestamp in the order of that player’s choice, followed by each other player in turn order.",
+    "tags": [
+      "continuous_effects",
+      "layers"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "613.7"
+    ]
+  },
+  {
+    "id": "cr:613.7n",
+    "rule_id": "613.7n",
+    "parent_rule_id": "613.7",
+    "atom_type": "exception",
+    "section": "613",
+    "source": "CR",
+    "text": "613.7n If a continuous effect generated by a static ability of an object and a continuous effect generated by a resolving spell or ability that applies to that object would receive a timestamp simultaneously, such as due to an effect that puts that object onto the battlefield and sets its characteristics (see rule 611.2e), the continuous effect from the object’s own static ability receives an earlier relative timestamp.",
+    "tags": [
+      "continuous_effects",
+      "layers"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "613.7"
+    ]
+  },
+  {
+    "id": "cr:613.8",
+    "rule_id": "613.8",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "613",
+    "source": "CR",
+    "text": "613.8. Within a layer or sublayer, determining which order effects are applied in is sometimes done using a dependency system. If a dependency exists, it will override the timestamp system.",
+    "tags": [
+      "continuous_effects",
+      "layers"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:613.8a",
+    "rule_id": "613.8a",
+    "parent_rule_id": "613.8",
+    "atom_type": "exception",
+    "section": "613",
+    "source": "CR",
+    "text": "613.8a An effect is said to “depend on” another if (a) it’s applied in the same layer (and, if applicable, sublayer) as the other effect; (b) applying the other would change the text or the existence of the first effect, what it applies to, or what it does to any of the things it applies to; and (c) neither effect is from a characteristic-defining ability or both effects are from characteristic-defining abilities. Otherwise, the effect is considered to be independent of the other effect.",
+    "tags": [
+      "continuous_effects",
+      "layers"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "613.8"
+    ]
+  },
+  {
+    "id": "cr:613.8b",
+    "rule_id": "613.8b",
+    "parent_rule_id": "613.8",
+    "atom_type": "exception",
+    "section": "613",
+    "source": "CR",
+    "text": "613.8b An effect dependent on one or more other effects waits to apply until just after all of those effects have been applied. If multiple dependent effects would apply simultaneously in this way, they’re applied in timestamp order relative to each other. If several dependent effects form a dependency loop, then this rule is ignored and the effects in the dependency loop are applied in timestamp order.",
+    "tags": [
+      "continuous_effects",
+      "layers"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "613.8"
+    ]
+  },
+  {
+    "id": "cr:613.8c",
+    "rule_id": "613.8c",
+    "parent_rule_id": "613.8",
+    "atom_type": "exception",
+    "section": "613",
+    "source": "CR",
+    "text": "613.8c After each effect is applied, the order of remaining effects is reevaluated and may change if an effect that has not yet been applied becomes dependent on or independent of one or more other effects that have not yet been applied.",
+    "tags": [
+      "continuous_effects",
+      "layers"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "613.8"
+    ]
+  },
+  {
+    "id": "cr:613.9",
+    "rule_id": "613.9",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "613",
+    "source": "CR",
+    "text": "613.9. One continuous effect can override another. Sometimes the results of one effect determine whether another effect applies or what another effect does.\nExample: Two effects are affecting the same creature: one from an Aura that says “Enchanted creature has flying” and one from an Aura that says “Enchanted creature loses flying.” Neither of these depends on the other, since nothing changes what they affect or what they’re doing to it. Applying them in timestamp order means the one that was generated last “wins.” The same process would be followed, and the same result reached, if either of the effects had a duration (such as “Target creature loses flying until end of turn”) or came from a non-Aura source (such as “All creatures lose flying”).\nExample: One effect reads, “White creatures get +1/+1,” and another reads, “Enchanted creature is white.” The enchanted creature gets +1/+1 from the first effect, regardless of its previous color.",
+    "tags": [
+      "continuous_effects",
+      "layers"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:613.10",
+    "rule_id": "613.10",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "613",
+    "source": "CR",
+    "text": "613.10. Some continuous effects affect players rather than objects. For example, an effect might give a player protection from red. All such effects are applied in timestamp order after the determination of objects’ characteristics. See also the rules for timestamp order and dependency (rules 613.7 and 613.8).",
+    "tags": [
+      "continuous_effects",
+      "layers"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:613.11",
+    "rule_id": "613.11",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "613",
+    "source": "CR",
+    "text": "613.11. Some continuous effects affect game rules rather than objects. For example, effects may modify a player’s maximum hand size, or say that a creature must attack this turn if able. These effects are applied after all other continuous effects have been applied. Continuous effects that affect the costs of spells or abilities are applied according to the order specified in rule 601.2f. All other such effects are applied in timestamp order. See also the rules for timestamp order and dependency (rules 613.7 and 613.8).",
+    "tags": [
+      "continuous_effects",
+      "layers"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:614.1",
+    "rule_id": "614.1",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "614",
+    "source": "CR",
+    "text": "614.1. Some continuous effects are replacement effects. Like prevention effects (see rule 615), replacement effects apply continuously as events happen—they aren’t locked in ahead of time. Such effects watch for a particular event that would happen and completely or partially replace that event with a different event. They act like “shields” around whatever they’re affecting.",
+    "tags": [
+      "replacement_effects"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:614.1a",
+    "rule_id": "614.1a",
+    "parent_rule_id": "614.1",
+    "atom_type": "exception",
+    "section": "614",
+    "source": "CR",
+    "text": "614.1a Effects that use the word “instead” are replacement effects. Most replacement effects use the word “instead” to indicate what events will be replaced with other events.",
+    "tags": [
+      "replacement_effects"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "614.1"
+    ]
+  },
+  {
+    "id": "cr:614.1b",
+    "rule_id": "614.1b",
+    "parent_rule_id": "614.1",
+    "atom_type": "exception",
+    "section": "614",
+    "source": "CR",
+    "text": "614.1b Effects that use the word “skip” are replacement effects. These replacement effects use the word “skip” to indicate what events, steps, phases, or turns will be replaced with nothing.",
+    "tags": [
+      "replacement_effects"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "614.1"
+    ]
+  },
+  {
+    "id": "cr:614.1c",
+    "rule_id": "614.1c",
+    "parent_rule_id": "614.1",
+    "atom_type": "exception",
+    "section": "614",
+    "source": "CR",
+    "text": "614.1c Effects that read “[This permanent] enters with . . . ,” “As [this permanent] enters . . . ,” or “[This permanent] enters as . . . “ are replacement effects.",
+    "tags": [
+      "replacement_effects"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "614.1"
+    ]
+  },
+  {
+    "id": "cr:614.1d",
+    "rule_id": "614.1d",
+    "parent_rule_id": "614.1",
+    "atom_type": "exception",
+    "section": "614",
+    "source": "CR",
+    "text": "614.1d Continuous effects that read “[This permanent] enters . . .” or “[Objects] enter [the battlefield] . . .” are replacement effects.",
+    "tags": [
+      "replacement_effects"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "614.1"
+    ]
+  },
+  {
+    "id": "cr:614.1e",
+    "rule_id": "614.1e",
+    "parent_rule_id": "614.1",
+    "atom_type": "exception",
+    "section": "614",
+    "source": "CR",
+    "text": "614.1e Effects that read “As [this permanent] is turned face up . . . ,” are replacement effects.",
+    "tags": [
+      "replacement_effects"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "614.1"
+    ]
+  },
+  {
+    "id": "cr:614.2",
+    "rule_id": "614.2",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "614",
+    "source": "CR",
+    "text": "614.2. Some replacement effects apply to damage from a source. See rule 609.7.",
+    "tags": [
+      "replacement_effects"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:614.3",
+    "rule_id": "614.3",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "614",
+    "source": "CR",
+    "text": "614.3. There are no special restrictions on casting a spell or activating an ability that generates a replacement effect. Such effects last until they’re used up or their duration has expired.",
+    "tags": [
+      "replacement_effects"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:614.4",
+    "rule_id": "614.4",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "614",
+    "source": "CR",
+    "text": "614.4. Replacement effects must exist before the appropriate event occurs—they can’t “go back in time” and change something that’s already happened. Spells or abilities that generate these effects are often cast or activated in response to whatever would produce the event and thus resolve before that event would occur.\nExample: A player can activate an ability to regenerate a creature in response to a spell that would destroy it. Once the spell resolves, though, it’s too late to regenerate the creature.",
+    "tags": [
+      "replacement_effects"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:614.5",
+    "rule_id": "614.5",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "614",
+    "source": "CR",
+    "text": "614.5. A replacement effect doesn’t invoke itself repeatedly; it gets only one opportunity to affect an event or any modified events that may replace that event.\nExample: A player controls two permanents, each with an ability that reads “If a creature you control would deal damage to a permanent or player, it deals double that damage to that permanent or player instead.” A creature that normally deals 2 damage will deal 8 damage—not just 4, and not an infinite amount.",
+    "tags": [
+      "replacement_effects"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:614.6",
+    "rule_id": "614.6",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "614",
+    "source": "CR",
+    "text": "614.6. If an event is replaced, it never happens. A modified event occurs instead, which may in turn trigger abilities. Note that the modified event may contain instructions that can’t be carried out, in which case the impossible instruction is simply ignored.",
+    "tags": [
+      "replacement_effects"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:614.7",
+    "rule_id": "614.7",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "614",
+    "source": "CR",
+    "text": "614.7. If a replacement effect would replace an event, but that event never happens, the replacement effect simply doesn’t do anything.",
+    "tags": [
+      "replacement_effects"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:614.7a",
+    "rule_id": "614.7a",
+    "parent_rule_id": "614.7",
+    "atom_type": "exception",
+    "section": "614",
+    "source": "CR",
+    "text": "614.7a If a source would deal 0 damage, it does not deal damage at all. Replacement effects that would increase the damage dealt by that source, or would have that source deal that damage to a different object or player, have no event to replace, so they have no effect.",
+    "tags": [
+      "replacement_effects"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "614.7"
+    ]
+  },
+  {
+    "id": "cr:614.8",
+    "rule_id": "614.8",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "614",
+    "source": "CR",
+    "text": "614.8. Regeneration is a destruction-replacement effect. The word “instead” doesn’t appear on the card but is implicit in the definition of regeneration. “Regenerate [permanent]” means “The next time [permanent] would be destroyed this turn, instead remove all damage marked on it and its controller taps it. If it’s an attacking or blocking creature, remove it from combat.” Abilities that trigger from damage being dealt still trigger even if the permanent regenerates. See rule 701.19.",
+    "tags": [
+      "replacement_effects"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:614.9",
+    "rule_id": "614.9",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "614",
+    "source": "CR",
+    "text": "614.9. Some effects replace damage dealt to one battle, creature, planeswalker, or player with the same damage dealt to another battle, creature, planeswalker, or player; such effects are called redirection effects. If one of those permanents is no longer on the battlefield when the damage would be redirected, or is no longer a battle, creature, or planeswalker when the damage would be redirected, the effect does nothing. If damage would be redirected to or from a player who has left the game, the effect does nothing.",
+    "tags": [
+      "replacement_effects"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:614.10",
+    "rule_id": "614.10",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "614",
+    "source": "CR",
+    "text": "614.10. An effect that causes a player to skip an event, step, phase, or turn is a replacement effect. “Skip [something]” is the same as “Instead of doing [something], do nothing.” Once a step, phase, or turn has started, it can no longer be skipped—any skip effects will wait until the next occurrence.",
+    "tags": [
+      "replacement_effects"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:614.10a",
+    "rule_id": "614.10a",
+    "parent_rule_id": "614.10",
+    "atom_type": "exception",
+    "section": "614",
+    "source": "CR",
+    "text": "614.10a Anything scheduled for a skipped step, phase, or turn won’t happen. Anything scheduled for the “next” occurrence of something waits for the first occurrence that isn’t skipped. If two effects each cause a player to skip their next occurrence, that player must skip the next two; one effect will be satisfied in skipping the first occurrence, while the other will remain until another occurrence can be skipped.",
+    "tags": [
+      "replacement_effects"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "614.10"
+    ]
+  },
+  {
+    "id": "cr:614.10b",
+    "rule_id": "614.10b",
+    "parent_rule_id": "614.10",
+    "atom_type": "exception",
+    "section": "614",
+    "source": "CR",
+    "text": "614.10b Some effects cause a player to skip a step, phase, or turn, then take another action. That action is considered to be the first thing that happens during the next step, phase, or turn to actually occur.",
+    "tags": [
+      "replacement_effects"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "614.10"
+    ]
+  },
+  {
+    "id": "cr:614.11",
+    "rule_id": "614.11",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "614",
+    "source": "CR",
+    "text": "614.11. Some effects replace card draws. These effects are applied even if no cards could be drawn because there are no cards in the affected player’s library.",
+    "tags": [
+      "replacement_effects"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:614.11a",
+    "rule_id": "614.11a",
+    "parent_rule_id": "614.11",
+    "atom_type": "exception",
+    "section": "614",
+    "source": "CR",
+    "text": "614.11a If an effect replaces a draw within a sequence of card draws, all actions required by the replacement are completed, if possible, before resuming the sequence.",
+    "tags": [
+      "replacement_effects"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "614.11"
+    ]
+  },
+  {
+    "id": "cr:614.11b",
+    "rule_id": "614.11b",
+    "parent_rule_id": "614.11",
+    "atom_type": "exception",
+    "section": "614",
+    "source": "CR",
+    "text": "614.11b If an effect would have a player both draw a card and perform an additional action on that card, and the draw is replaced, the additional action is not performed on any cards that are drawn as a result of that replacement effect.",
+    "tags": [
+      "replacement_effects"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "614.11"
+    ]
+  },
+  {
+    "id": "cr:614.12",
+    "rule_id": "614.12",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "614",
+    "source": "CR",
+    "text": "614.12. Some replacement effects modify how a permanent enters the battlefield. (See rules 614.1c–d.) Such effects may come from the permanent itself if they affect only that permanent (as opposed to a general subset of permanents that includes it). They may also come from other sources. To determine which replacement effects apply and how they apply, check the characteristics of the permanent as it would exist on the battlefield, taking into account replacement effects that have already modified how it enters the battlefield (see rule 616.1), continuous effects from the permanent’s own static abilities that would apply to it once it’s on the battlefield, and continuous effects that already exist and would apply to the permanent.\nExample: Voice of All says “As this creature enters, choose a color” and “This creature has protection from the chosen color.” An effect creates a token that’s a copy of Voice of All. As that token is created, the token’s controller chooses a color for it.\nExample: Yixlid Jailer says “Cards in graveyards lose all abilities.” Scarwood Treefolk says “This creature enters tapped.” A Scarwood Treefolk that’s put onto the battlefield from a graveyard enters the battlefield tapped.\nExample: Orb of Dreams is an artifact that says “Permanents enter tapped.” It won’t affect itself, so Orb of Dreams enters the battlefield untapped.",
+    "tags": [
+      "replacement_effects"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:614.12a",
+    "rule_id": "614.12a",
+    "parent_rule_id": "614.12",
+    "atom_type": "exception",
+    "section": "614",
+    "source": "CR",
+    "text": "614.12a If a replacement effect that modifies how a permanent enters the battlefield requires a choice, that choice is made before the permanent enters the battlefield.",
+    "tags": [
+      "replacement_effects"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "614.12"
+    ]
+  },
+  {
+    "id": "cr:614.12b",
+    "rule_id": "614.12b",
+    "parent_rule_id": "614.12",
+    "atom_type": "exception",
+    "section": "614",
+    "source": "CR",
+    "text": "614.12b If multiple replacement effects that require choices from a player would modify how multiple permanents enter the battlefield simultaneously, that player may not make choices for those effects that would cause the combined costs of those effects to not be payable.",
+    "tags": [
+      "replacement_effects"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "614.12"
+    ]
+  },
+  {
+    "id": "cr:614.12c",
+    "rule_id": "614.12c",
+    "parent_rule_id": "614.12",
+    "atom_type": "exception",
+    "section": "614",
+    "source": "CR",
+    "text": "614.12c Some replacement effects cause a permanent to enter the battlefield with its controller’s choice of one of two abilities, each marked with an anchor word and preceded by a bullet point. “[Anchor word] — [ability]” means “As long as [anchor word] was chosen as this permanent entered the battlefield, this permanent has [ability].” The abilities preceded by anchor words are each linked to the ability that causes a player to choose between them. See rule 607, “Linked Abilities.”",
+    "tags": [
+      "replacement_effects"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "614.12"
+    ]
+  },
+  {
+    "id": "cr:614.13",
+    "rule_id": "614.13",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "614",
+    "source": "CR",
+    "text": "614.13. An effect that modifies how a permanent enters the battlefield may cause other objects to change zones.",
+    "tags": [
+      "replacement_effects"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:614.13a",
+    "rule_id": "614.13a",
+    "parent_rule_id": "614.13",
+    "atom_type": "exception",
+    "section": "614",
+    "source": "CR",
+    "text": "614.13a While applying an effect that modifies how a permanent enters the battlefield, you may have to choose a number of objects that will also change zones. You can’t choose the object that will become that permanent or any other object entering the battlefield at the same time as that object.\nExample: Sutured Ghoul says, in part, “As this creature enters, exile any number of creature cards from your graveyard.” If Sutured Ghoul and Runeclaw Bear enter the battlefield from your graveyard at the same time, you can’t choose to exile either of them when applying Sutured Ghoul’s replacement effect.",
+    "tags": [
+      "replacement_effects"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "614.13"
+    ]
+  },
+  {
+    "id": "cr:614.13b",
+    "rule_id": "614.13b",
+    "parent_rule_id": "614.13",
+    "atom_type": "exception",
+    "section": "614",
+    "source": "CR",
+    "text": "614.13b The same object can’t be chosen to change zones more than once when applying replacement effects that modify how one or more permanents enter the battlefield.\nExample: Jund (a plane card) says, “Whenever a player casts a black, red, or green creature spell, it gains devour 5.” A player controls Runeclaw Bear and casts Thunder-Thrash Elder, a red creature spell with devour 3. As Thunder-Thrash Elder enters the battlefield, its controller can choose to sacrifice Runeclaw Bear when applying the devour 3 effect or when applying the devour 5 effect, but not both. Thunder-Thrash Elder will enter the battlefield with zero, three, or five +1/+1 counters, depending on this choice.",
+    "tags": [
+      "replacement_effects"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "614.13"
+    ]
+  },
+  {
+    "id": "cr:614.13c",
+    "rule_id": "614.13c",
+    "parent_rule_id": "614.13",
+    "atom_type": "exception",
+    "section": "614",
+    "source": "CR",
+    "text": "614.13c While applying a replacement effect that modifies how a permanent enters the battlefield, another replacement effect may cause a player to mill cards or exile cards from the top of a library. In that case, any card that is entering the battlefield from that library won’t be included in that effect, even though those cards are in the library as the effect is applied.\nExample: Ashiok, Wicked Manipulator has an ability that reads “If you would pay life while your library has at least that many cards in it, exile that many cards from the top of your library instead.” Breeding Pool is a land that reads, in part, “As this land enters, you may pay 2 life.” If an effect allows a player to play Breeding Pool from the top of their library while they control Ashiok, and they choose to pay life as Breeding Pool enters, Ashiok’s replacement effect will ignore Breeding Pool, because it is entering the battlefield, and the next two cards will be exiled.",
+    "tags": [
+      "replacement_effects"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "614.13"
+    ]
+  },
+  {
+    "id": "cr:614.14",
+    "rule_id": "614.14",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "614",
+    "source": "CR",
+    "text": "614.14. An object may have one ability printed on it that generates a replacement effect which causes one or more cards to be exiled, and another ability that refers either to “the exiled cards” or to cards “exiled with [this object].” These abilities are linked: the second refers only to cards in the exile zone that were put there as a direct result of the replacement event caused by the first. If another object gains a pair of linked abilities, the abilities will be similarly linked on that object. They can’t be linked to any other ability, regardless of what other abilities the object may currently have or may have had in the past. See rule 607, “Linked Abilities.”",
+    "tags": [
+      "replacement_effects"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:614.15",
+    "rule_id": "614.15",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "614",
+    "source": "CR",
+    "text": "614.15. Some replacement effects are not continuous effects. Rather, they are an effect of a resolving spell or ability that replace part or all of that spell or ability’s own effect(s). Such effects are called self-replacement effects. The text creating a self-replacement effect is usually part of the ability whose effect is being replaced, but the text can be a separate ability, particularly when preceded by an ability word. When applying replacement effects to an event, self-replacement effects are applied before other replacement effects.",
+    "tags": [
+      "replacement_effects"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:614.16",
+    "rule_id": "614.16",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "614",
+    "source": "CR",
+    "text": "614.16. Some replacement effects apply “if an effect would create one or more tokens” or “if an effect would put one or more counters on a permanent.” These replacement effects apply if the effect of a resolving spell or ability creates a token or puts a counter on a permanent, and they also apply if another replacement or prevention effect does so, even if the original event being modified wasn’t itself an effect. ",
+    "tags": [
+      "replacement_effects"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:614.17",
+    "rule_id": "614.17",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "614",
+    "source": "CR",
+    "text": "614.17. Some effects state that something can’t happen. These effects aren’t replacement effects, but follow similar rules.",
+    "tags": [
+      "replacement_effects"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:614.17a",
+    "rule_id": "614.17a",
+    "parent_rule_id": "614.17",
+    "atom_type": "exception",
+    "section": "614",
+    "source": "CR",
+    "text": "614.17a “Can’t” effects must exist before the appropriate event occurs—they can’t “go back in time” and change something that’s already happened.",
+    "tags": [
+      "replacement_effects"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "614.17"
+    ]
+  },
+  {
+    "id": "cr:614.17b",
+    "rule_id": "614.17b",
+    "parent_rule_id": "614.17",
+    "atom_type": "exception",
+    "section": "614",
+    "source": "CR",
+    "text": "614.17b If an event can’t happen, a player can’t choose to pay a cost that includes that event.",
+    "tags": [
+      "replacement_effects"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "614.17"
+    ]
+  },
+  {
+    "id": "cr:614.17c",
+    "rule_id": "614.17c",
+    "parent_rule_id": "614.17",
+    "atom_type": "exception",
+    "section": "614",
+    "source": "CR",
+    "text": "614.17c If an event can’t happen, it can only be replaced by a self-replacement effect (see rule 614.15). Other replacement and/or prevention effects can’t modify or replace it.",
+    "tags": [
+      "replacement_effects"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "614.17"
+    ]
+  },
+  {
+    "id": "cr:614.17d",
+    "rule_id": "614.17d",
+    "parent_rule_id": "614.17",
+    "atom_type": "exception",
+    "section": "614",
+    "source": "CR",
+    "text": "614.17d Some “can’t” effects modify how a permanent enters the battlefield or whether it can enter the battlefield. Such effects may come from the permanent itself if they affect only that permanent (as opposed to a general subset of permanents that includes it). They may also come from other sources. To determine which “can’t” effects apply, check the characteristics of the permanent as it would exist on the battlefield, taking into account replacement effects that have already modified how it enters the battlefield (see rule 616.1), continuous effects from the permanent’s own static abilities that would apply to it once it’s on the battlefield, and continuous effects that already exist and would apply to the permanent.",
+    "tags": [
+      "replacement_effects"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "614.17"
+    ]
+  },
+  {
+    "id": "cr:615.1",
+    "rule_id": "615.1",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "615",
+    "source": "CR",
+    "text": "615.1. Some continuous effects are prevention effects. Like replacement effects (see rule 614), prevention effects apply continuously as events happen—they aren’t locked in ahead of time. Such effects watch for a damage event that would happen and completely or partially prevent the damage that would be dealt. They act like “shields” around whatever they’re affecting.",
+    "tags": [
+      "prevention_effects"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:615.1a",
+    "rule_id": "615.1a",
+    "parent_rule_id": "615.1",
+    "atom_type": "exception",
+    "section": "615",
+    "source": "CR",
+    "text": "615.1a Effects that use the word “prevent” are prevention effects. Prevention effects use “prevent” to indicate what damage will not be dealt.",
+    "tags": [
+      "prevention_effects"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "615.1"
+    ]
+  },
+  {
+    "id": "cr:615.2",
+    "rule_id": "615.2",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "615",
+    "source": "CR",
+    "text": "615.2. Many prevention effects apply to damage from a source. See rule 609.7.",
+    "tags": [
+      "prevention_effects"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:615.3",
+    "rule_id": "615.3",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "615",
+    "source": "CR",
+    "text": "615.3. There are no special restrictions on casting a spell or activating an ability that generates a prevention effect. Such effects last until they’re used up or their duration has expired.",
+    "tags": [
+      "prevention_effects"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:615.4",
+    "rule_id": "615.4",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "615",
+    "source": "CR",
+    "text": "615.4. Prevention effects must exist before the appropriate damage event occurs—they can’t “go back in time” and change something that’s already happened. Spells or abilities that generate these effects are often cast or activated in response to whatever would produce the event and thus resolve before that event would occur.\nExample: A player can activate an ability that prevents damage in response to a spell that would deal damage. Once the spell resolves, though, it’s too late to prevent the damage.",
+    "tags": [
+      "prevention_effects"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:615.5",
+    "rule_id": "615.5",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "615",
+    "source": "CR",
+    "text": "615.5. Some prevention effects also include an additional effect, which may refer to the amount of damage that was prevented. The prevention takes place at the time the original event would have happened; the rest of the effect takes place immediately afterward.",
+    "tags": [
+      "prevention_effects"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:615.6",
+    "rule_id": "615.6",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "615",
+    "source": "CR",
+    "text": "615.6. If damage that would be dealt is prevented, it never happens. A modified event may occur instead, which may in turn trigger abilities. Note that the modified event may contain instructions that can’t be carried out, in which case the impossible instruction is simply ignored.",
+    "tags": [
+      "prevention_effects"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:615.7",
+    "rule_id": "615.7",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "615",
+    "source": "CR",
+    "text": "615.7. Some prevention effects generated by the resolution of a spell or ability refer to a specific amount of damage—for example, “Prevent the next 3 damage that would be dealt to any target this turn.” These work like shields. Each 1 damage that would be dealt to the “shielded” permanent or player is prevented. Preventing 1 damage reduces the remaining shield by 1. If damage would be dealt to the shielded permanent or player by two or more applicable sources at the same time, the player or the controller of the permanent chooses which damage the shield prevents. Once the shield has been reduced to 0, any remaining damage is dealt normally. Such effects count only the amount of damage; the number of events or sources dealing it doesn’t matter.",
+    "tags": [
+      "prevention_effects"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:615.8",
+    "rule_id": "615.8",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "615",
+    "source": "CR",
+    "text": "615.8. Some prevention effects generated by the resolution of a spell or ability refer to the next time a specific source would deal damage. These effects prevent the next instance of damage from that source, regardless of how much damage that is. Once an instance of damage from that source has been prevented, any subsequent instances of damage that would be dealt by that source are dealt normally.",
+    "tags": [
+      "prevention_effects"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:615.9",
+    "rule_id": "615.9",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "615",
+    "source": "CR",
+    "text": "615.9. Some effects generated by the resolution of a spell or ability prevent damage from a source of a player’s choice with certain properties. When the source would deal damage, the shield rechecks the source’s properties. If the properties no longer match, the damage isn’t prevented or replaced and the shield isn’t used up. See rule 609.7b.",
+    "tags": [
+      "prevention_effects"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:615.10",
+    "rule_id": "615.10",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "615",
+    "source": "CR",
+    "text": "615.10. Some prevention effects generated by static abilities refer to a specific amount of damage—for example, “If a source would deal damage to you, prevent 1 of that damage.” Such an effect prevents only the indicated amount of damage in any applicable damage event at any given time. It will apply separately to damage from other applicable events that would happen at the same time, or at a different time.\nExample: Daunting Defender says “If a source would deal damage to a Cleric creature you control, prevent 1 of that damage.” Pyroclasm says “Pyroclasm deals 2 damage to each creature.” Pyroclasm will deal 1 damage to each Cleric creature controlled by Daunting Defender’s controller. It will deal 2 damage to each other creature.",
+    "tags": [
+      "prevention_effects"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:615.11",
+    "rule_id": "615.11",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "615",
+    "source": "CR",
+    "text": "615.11. Some prevention effects prevent the next N damage that would be dealt to each of a number of untargeted creatures. Such an effect creates a prevention shield for each applicable creature when the spell or ability that generates that effect resolves.\nExample: Wojek Apothecary has an ability that says “{T}: Prevent the next 1 damage that would be dealt to target creature and each other creature that shares a color with it this turn.” When the ability resolves, it gives the target creature and each other creature on the battlefield that shares a color with it at that time a shield preventing the next 1 damage that would be dealt to it. Changing creatures’ colors after the ability resolves doesn’t add or remove shields, and creatures that enter the battlefield later in the turn don’t get the shield.",
+    "tags": [
+      "prevention_effects"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:615.12",
+    "rule_id": "615.12",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "615",
+    "source": "CR",
+    "text": "615.12. Some effects state that damage “can’t be prevented.” If unpreventable damage would be dealt, any applicable prevention effects are still applied to it. Those effects won’t prevent any damage, but any additional effects they have will take place. Existing damage prevention shields won’t be reduced by damage that can’t be prevented.",
+    "tags": [
+      "prevention_effects"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:615.12a",
+    "rule_id": "615.12a",
+    "parent_rule_id": "615.12",
+    "atom_type": "exception",
+    "section": "615",
+    "source": "CR",
+    "text": "615.12a A prevention effect is applied to any particular unpreventable damage event just once. It won’t invoke itself repeatedly trying to prevent that damage.",
+    "tags": [
+      "prevention_effects"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "615.12"
+    ]
+  },
+  {
+    "id": "cr:615.13",
+    "rule_id": "615.13",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "615",
+    "source": "CR",
+    "text": "615.13. Some triggered abilities trigger when damage that would be dealt is prevented. Such an ability triggers each time a prevention effect is applied to one or more simultaneous damage events and prevents some or all of that damage.",
+    "tags": [
+      "prevention_effects"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:616.1",
+    "rule_id": "616.1",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "616",
+    "source": "CR",
+    "text": "616.1. If two or more replacement and/or prevention effects are attempting to modify the way an event affects an object or player, the affected object’s controller (or its owner if it has no controller) or the affected player chooses one to apply, following the steps listed below. If two or more players have to make these choices at the same time, choices are made in APNAP order (see rule 101.4).",
+    "tags": [
+      "replacement_effects",
+      "prevention_effects"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  },
+  {
+    "id": "cr:616.1a",
+    "rule_id": "616.1a",
+    "parent_rule_id": "616.1",
+    "atom_type": "exception",
+    "section": "616",
+    "source": "CR",
+    "text": "616.1a If any of the replacement and/or prevention effects are self-replacement effects (see rule 614.15), one of them must be chosen. If not, proceed to rule 616.1b.",
+    "tags": [
+      "replacement_effects",
+      "prevention_effects"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "616.1"
+    ]
+  },
+  {
+    "id": "cr:616.1b",
+    "rule_id": "616.1b",
+    "parent_rule_id": "616.1",
+    "atom_type": "exception",
+    "section": "616",
+    "source": "CR",
+    "text": "616.1b If any of the replacement and/or prevention effects would modify under whose control an object would enter the battlefield, one of them must be chosen. If not, proceed to rule 616.1c.",
+    "tags": [
+      "replacement_effects",
+      "prevention_effects"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "616.1"
+    ]
+  },
+  {
+    "id": "cr:616.1c",
+    "rule_id": "616.1c",
+    "parent_rule_id": "616.1",
+    "atom_type": "exception",
+    "section": "616",
+    "source": "CR",
+    "text": "616.1c If any of the replacement and/or prevention effects would cause an object to become a copy of another object as it enters the battlefield, one of them must be chosen. If not, proceed to rule 616.1d.",
+    "tags": [
+      "replacement_effects",
+      "prevention_effects"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "616.1"
+    ]
+  },
+  {
+    "id": "cr:616.1d",
+    "rule_id": "616.1d",
+    "parent_rule_id": "616.1",
+    "atom_type": "exception",
+    "section": "616",
+    "source": "CR",
+    "text": "616.1d If any of the replacement and/or prevention effects would cause a card to enter the battlefield with its back face up, one of them must be chosen (See rule 701.27, “Transform,” and rule 701.28, “Convert.”). If not, proceed to 616.1e.",
+    "tags": [
+      "replacement_effects",
+      "prevention_effects"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "616.1"
+    ]
+  },
+  {
+    "id": "cr:616.1e",
+    "rule_id": "616.1e",
+    "parent_rule_id": "616.1",
+    "atom_type": "exception",
+    "section": "616",
+    "source": "CR",
+    "text": "616.1e Any of the applicable replacement and/or prevention effects may be chosen.",
+    "tags": [
+      "replacement_effects",
+      "prevention_effects"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "616.1"
+    ]
+  },
+  {
+    "id": "cr:616.1f",
+    "rule_id": "616.1f",
+    "parent_rule_id": "616.1",
+    "atom_type": "exception",
+    "section": "616",
+    "source": "CR",
+    "text": "616.1f Once the chosen effect has been applied, this process is repeated (taking into account only replacement or prevention effects that would now be applicable) until there are no more left to apply.\nExample: Two permanents are on the battlefield. One is an enchantment that reads “If a card would be put into a graveyard from anywhere, instead exile it,” and the other is a creature that reads “If this creature would die, instead shuffle it into its owner’s library.” If the creature is destroyed, its controller decides which replacement to apply first; the other does nothing.\nExample: Essence of the Wild reads “Creatures you control enter as a copy of this creature.” A player who controls Essence of the Wild casts Rusted Sentinel, which normally enters the battlefield tapped. As it enters the battlefield, the copy effect from Essence of the Wild is applied first. As a result, it no longer has the ability that causes it to enter the battlefield tapped. Rusted Sentinel will enter the battlefield as an untapped copy of Essence of the Wild.",
+    "tags": [
+      "replacement_effects",
+      "prevention_effects"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "616.1"
+    ]
+  },
+  {
+    "id": "cr:616.1g",
+    "rule_id": "616.1g",
+    "parent_rule_id": "616.1",
+    "atom_type": "exception",
+    "section": "616",
+    "source": "CR",
+    "text": "616.1g While following the steps in 616.1a–f, one replacement or prevention effect may apply to an event, and another may apply to an event contained within the first event. In this case, the second effect can’t be chosen until after the first effect has been chosen.\nExample: A player is instructed to create a token that’s a copy of Voice of All, which has the ability “As this creature enters, choose a color.” Doubling Season has an ability that reads “If an effect would create one or more tokens under your control, it creates twice that many of those tokens instead.” Because entering the battlefield is an event contained within the event of creating a token, the effect of Doubling Season must be applied first, and then the effects of the two Voice of All tokens may be applied in either order.",
+    "tags": [
+      "replacement_effects",
+      "prevention_effects"
+    ],
+    "requires_context": true,
+    "context_rule_ids": [
+      "616.1"
+    ]
+  },
+  {
+    "id": "cr:616.2",
+    "rule_id": "616.2",
+    "parent_rule_id": null,
+    "atom_type": "parent",
+    "section": "616",
+    "source": "CR",
+    "text": "616.2. A replacement or prevention effect can become applicable to an event as the result of another replacement or prevention effect that modifies the event.\nExample: One effect reads “If you would gain life, draw that many cards instead,” and another reads “If you would draw a card, return a card from your graveyard to your hand instead.” Both effects combine (regardless of the order they came into existence): Instead of gaining 1 life, the player puts a card from their graveyard into their hand.",
+    "tags": [
+      "replacement_effects",
+      "prevention_effects"
+    ],
+    "requires_context": false,
+    "context_rule_ids": []
+  }
+]

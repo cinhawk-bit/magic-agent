@@ -1,0 +1,1 @@
+{"id":"cr:400.9","rule_id":"400.9","parent_rule_id":null,"atom_type":"parent","section":"400","source":"CR","text":"400.9. If a face-up object in the command zone is turned face down, it becomes a new object.","tags":["zone_identity","command_zone","object_identity"],"requires_context":false,"context_rule_ids":[]}

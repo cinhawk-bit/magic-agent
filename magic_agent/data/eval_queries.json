@@ -1,0 +1,36 @@
+{
+  "queries": [
+    {
+      "q": "experience counters",
+      "index_name": "collection",
+      "colors": "GU",
+      "keywords": "experience counters",
+      "boost_terms": "experience counters, proliferate, +1/+1 counter",
+      "top_k": 10
+    },
+    {
+      "q": "+1/+1 counter",
+      "index_name": "collection",
+      "colors": "GU",
+      "keywords": "+1/+1 counter, proliferate",
+      "boost_terms": "+1/+1 counter, proliferate",
+      "top_k": 10
+    },
+    {
+      "q": "proliferate",
+      "index_name": "collection",
+      "colors": "GU",
+      "keywords": "proliferate, counter",
+      "boost_terms": "+1/+1 counter, proliferate",
+      "top_k": 10
+    },
+    {
+      "q": "card draw",
+      "index_name": "collection",
+      "colors": "GU",
+      "keywords": "draw, card draw",
+      "boost_terms": "draw a card",
+      "top_k": 10
+    }
+  ]
+}

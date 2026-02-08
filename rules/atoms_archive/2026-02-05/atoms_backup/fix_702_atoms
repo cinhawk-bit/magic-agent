@@ -1,0 +1,77 @@
+import json
+import glob
+import os
+from pathlib import Path
+
+SRC_GLOB = "rules/atoms/cr_*.jsonl"
+OUT_DIR = Path("atoms_fixed")
+OUT_DIR.mkdir(exist_ok=True)
+
+def strip_cr_prefix(x: str) -> str:
+    return x[3:] if isinstance(x, str) and x.startswith("cr:") else x
+
+def is_child(rule_id: str) -> bool:
+    # child is like 702.125a (has trailing letter)
+    import re
+    return isinstance(rule_id, str) and re.match(r"^\d+\.\d+[a-z]+$", rule_id)
+
+files = sorted(glob.glob(SRC_GLOB))
+if not files:
+    raise SystemExit(f"No files matched {SRC_GLOB}")
+
+for fp in files:
+    out_fp = OUT_DIR / os.path.basename(fp)
+    out_lines = []
+    changed = 0
+
+    import re
+    with open(fp, "r", encoding="utf-8") as f:
+        for line_no, line in enumerate(f, start=1):
+            line = line.strip()
+            if not line:
+                continue
+
+            obj = json.loads(line)
+            before = json.dumps(obj, sort_keys=True)
+
+            rule_id = obj.get("rule_id")
+
+            # Parent rule: ^\d+\.\d+$
+            if isinstance(rule_id, str) and re.match(r"^\d+\.\d+$", rule_id):
+                obj["atom_type"] = "parent"
+                obj["parent_rule_id"] = None
+                obj["requires_context"] = False
+                obj["context_rule_ids"] = []
+
+            # Child rule: ^\d+\.\d+[a-z]+$
+            elif is_child(rule_id):
+                parent = obj.get("parent_rule_id")
+                # Strip cr: prefix from parent_rule_id
+                parent = strip_cr_prefix(parent)
+                obj["parent_rule_id"] = parent
+                
+                if parent:
+                    obj["requires_context"] = True
+                    ctx = obj.get("context_rule_ids") or []
+                    # Strip cr: prefix from all context_rule_ids
+                    ctx = [strip_cr_prefix(x) for x in ctx]
+                    if parent not in ctx:
+                        ctx.insert(0, parent)
+                    obj["context_rule_ids"] = ctx
+                if obj.get("atom_type") == "exception":
+                    obj["atom_type"] = "rule"
+            else:
+                # 1) Normalize parent_rule_id: store RULE ID, not cr: id
+                if obj.get("parent_rule_id") is not None:
+                    obj["parent_rule_id"] = strip_cr_prefix(obj["parent_rule_id"])
+
+            after = json.dumps(obj, sort_keys=True)
+            if after != before:
+                changed += 1
+
+            out_lines.append(json.dumps(obj, ensure_ascii=False))
+
+    with open(out_fp, "w", encoding="utf-8", newline="\n") as f:
+        f.write("\n".join(out_lines) + "\n")
+
+    print(f"{fp} -> {out_fp} | changed {changed} records")

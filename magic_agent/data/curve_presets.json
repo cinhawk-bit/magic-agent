@@ -1,0 +1,9 @@
+{
+  "ezuri": "1:8,2:10,3:15,4:10,5+:8",
+  "aggro": "1:12,2:12,3:10,4:8,5+:6",
+  "midrange": "1:8,2:10,3:12,4:12,5+:8",
+  "control": "1:6,2:8,3:10,4:12,5+:12",
+  "commander:ezuri, claw of progress": "1:8,2:10,3:15,4:10,5+:8"
+  "commander:adrix and nev, twincasters": "1:8,2:10,3:12,4:12,5+:8",
+  "simic_ascendancy": "1:8,2:10,3:12,4:12,5+:8"
+}

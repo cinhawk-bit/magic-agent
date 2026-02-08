@@ -1,0 +1,2 @@
+{"id":"cr:504.1","rule_id":"504.1","parent_rule_id":null,"atom_type":"parent","section":"504","source":"CR","text":"504.1. First, the active player draws a card. This turn-based action doesn't use the stack.","tags":["draw_step"],"requires_context":false,"context_rule_ids":[]}
+{"id":"cr:504.2","rule_id":"504.2","parent_rule_id":null,"atom_type":"parent","section":"504","source":"CR","text":"504.2. Second, the active player gets priority. (See rule 117, \"Timing and Priority.\")","tags":["draw_step"],"requires_context":false,"context_rule_ids":[]}

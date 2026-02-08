@@ -1,0 +1,1 @@
+{"id": "cr:400.8", "rule_id": "400.8", "parent_rule_id": null, "atom_type": "parent", "section": "400", "source": "CR", "text": "400.8. If an object in the exile zone is exiled, it doesn't change zones, but it becomes a new object that has just been exiled.", "tags": ["zone_movement", "exile", "object_identity"], "requires_context": false, "context_rule_ids": []}

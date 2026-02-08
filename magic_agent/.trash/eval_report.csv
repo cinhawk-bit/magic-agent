@@ -1,0 +1,13 @@
+weight,q,index,top_k,base_terms,retrieved,relevant,precision
+0.0,experience counters,collection,10,experience counters;proliferate;+1/+1 counter,10,1,0.1000
+0.0,+1/+1 counter,collection,10,+1/+1 counter;proliferate,10,10,1.0000
+0.0,proliferate,collection,10,+1/+1 counter;proliferate,10,10,1.0000
+0.0,card draw,collection,10,draw a card,10,7,0.7000
+0.2,experience counters,collection,10,experience counters;proliferate;+1/+1 counter,10,6,0.6000
+0.2,+1/+1 counter,collection,10,+1/+1 counter;proliferate,10,10,1.0000
+0.2,proliferate,collection,10,+1/+1 counter;proliferate,10,10,1.0000
+0.2,card draw,collection,10,draw a card,10,10,1.0000
+0.3,experience counters,collection,10,experience counters;proliferate;+1/+1 counter,10,7,0.7000
+0.3,+1/+1 counter,collection,10,+1/+1 counter;proliferate,10,10,1.0000
+0.3,proliferate,collection,10,+1/+1 counter;proliferate,10,10,1.0000
+0.3,card draw,collection,10,draw a card,10,10,1.0000

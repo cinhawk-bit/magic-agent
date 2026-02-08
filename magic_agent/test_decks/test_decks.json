@@ -1,0 +1,17 @@
+{
+  "ezuri_mox": {
+    "commander": "Ezuri, Claw of Progress",
+    "type": "text",
+    "path": "magic_agent/deck_ezuri_moxfield.txt"
+  },
+  "ezuri_csv": {
+    "commander": "Ezuri, Claw of Progress",
+    "type": "csv",
+    "path": "magic_agent/deck_ezuri.csv"
+  },
+  "simic_csv": {
+    "commander": "Adrix and Nev, Twincasters",
+    "type": "csv",
+    "path": "magic_agent/deck_simic_ascendancy.csv"
+  }
+}

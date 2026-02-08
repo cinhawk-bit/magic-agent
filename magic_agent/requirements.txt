@@ -1,0 +1,8 @@
+typer==0.12.3
+click==8.1.7
+python-dotenv>=1.0.0,<2.0.0
+numpy>=1.24.0,<3.0.0
+sentence-transformers>=2.2.0,<3.0.0
+openai>=1.52.0,<2.0.0
+pdfminer.six==20250506
+requests>=2.31.0,<3.0.0

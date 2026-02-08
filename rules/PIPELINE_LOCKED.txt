@@ -1,0 +1,6 @@
+Pipeline locked.
+Model: text-embedding-3-large
+Dims: 3072
+Metric: cosine
+Schema: rule-atoms (parent/exception/bundle)
+CR text: verbatim, never rewritten

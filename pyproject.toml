@@ -1,0 +1,34 @@
+[project]
+name = "magic-agent"
+version = "0.1.0"
+description = "Unified CLI and local tooling for Magic Agent"
+authors = [{ name = "Local" }]
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "typer>=0.9",
+  "click>=8.1",
+  "python-dotenv>=1.0",
+  "requests>=2.31",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=7.4",
+  "ruff>=0.6",
+  "black>=23.0",
+  "isort>=5.12",
+  "pre-commit>=3.5",
+]
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.ruff]
+line-length = 100
+select = ["E", "F", "I"]
+ignore = ["E501"]
+
+[tool.black]
+line-length = 100
