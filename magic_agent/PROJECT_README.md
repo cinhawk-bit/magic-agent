@@ -198,9 +198,9 @@ Verify configuration:
 If you switch from Sentence-Transformers to OpenAI embeddings, reset and re-ingest to avoid dimension mismatches:
 
 ```powershell
-.\.venv\Scripts\python.exe -m magic_agent.cli reset-vectorstore deck_ezuri rules
+.\.venv\Scripts\python.exe -m magic_agent reset-vectorstore deck_ezuri rules
 $env:EMBEDDING_PROVIDER = "openai"
-.\.venv\Scripts\python.exe -m magic_agent.cli do-ingest
+.\.venv\Scripts\python.exe -m magic_agent do-ingest
 ```
 
 Rules embeddings are fixed to a canonical spec in magic_agent/embeddings_config.py:
@@ -214,18 +214,18 @@ Root venv:
 
 ```powershell
 .\.venv\Scripts\python.exe -m magic_agent.check_env
-.\.venv\Scripts\python.exe -m magic_agent.cli do-ingest --changed-only
-.\.venv\Scripts\python.exe -m magic_agent.cli ask "Recommend GU cards that trigger Ezuri’s experience counters" --index-name deck_ezuri --colors GU --keywords "counter,proliferate" --alpha 0.6 --top-k 8
-.\.venv\Scripts\python.exe -m magic_agent.cli ask "How do experience counters work in Commander?" --index-name rules --top-k 6
+.\.venv\Scripts\python.exe -m magic_agent do-ingest --changed-only
+.\.venv\Scripts\python.exe -m magic_agent ask "Recommend GU cards that trigger Ezuri’s experience counters" --index-name deck_ezuri --colors GU --keywords "counter,proliferate" --alpha 0.6 --top-k 8
+.\.venv\Scripts\python.exe -m magic_agent ask "How do experience counters work in Commander?" --index-name rules --top-k 6
 
 # Phrase boost example (additive exact-match boost on oracle_text)
-.\.venv\Scripts\python.exe -m magic_agent.cli ask "GU cards that mention experience counters" --index-name collection --colors GU --keywords "experience counters" --boost-terms "experience counters" --top-k 12
+.\.venv\Scripts\python.exe -m magic_agent ask "GU cards that mention experience counters" --index-name collection --colors GU --keywords "experience counters" --boost-terms "experience counters" --top-k 12
 ```
 
 Agent venv:
 
 ```powershell
-magic_agent\.venv\Scripts\python.exe -m magic_agent.cli ask "Recommend GU cards that trigger Ezuri’s experience counters" --index-name deck_ezuri --colors GU --keywords "counter,proliferate" --alpha 0.6 --top-k 8
+magic_agent\.venv\Scripts\python.exe -m magic_agent ask "Recommend GU cards that trigger Ezuri’s experience counters" --index-name deck_ezuri --colors GU --keywords "counter,proliferate" --alpha 0.6 --top-k 8
 ```
 
 ## Customize
@@ -261,8 +261,8 @@ magic_agent\.venv\Scripts\python.exe -m magic_agent.cli ask "Recommend GU cards 
 
 ```powershell
 # From repo root
-.\.venv\Scripts\python.exe -m magic_agent.cli rules-convert-pdf ".\magic_agent\data\comprehensive_rules.pdf" --index-name rules
-.\.venv\Scripts\python.exe -m magic_agent.cli rules-ingest --path ".\magic_agent\data\comprehensive_rules.txt" --index-name rules
+.\.venv\Scripts\python.exe -m magic_agent rules-convert-pdf ".\magic_agent\data\comprehensive_rules.pdf" --index-name rules
+.\.venv\Scripts\python.exe -m magic_agent rules-ingest --path ".\magic_agent\data\comprehensive_rules.txt" --index-name rules
 ```
 
 - Batch helpers:
@@ -289,13 +289,13 @@ Run a quick precision@K over one or more queries. Relevance is a simple heuristi
 
 ```powershell
 # Single weight (default from .env)
-& ".\.venv\Scripts\python.exe" -m magic_agent.cli eval-precision "experience counters|proliferate" --index-name collection --top-k 10 --boost-terms "experience counters, proliferate"
+& ".\.venv\Scripts\python.exe" -m magic_agent eval-precision "experience counters|proliferate" --index-name collection --top-k 10 --boost-terms "experience counters, proliferate"
 
 # Sweep weights
-& ".\.venv\Scripts\python.exe" -m magic_agent.cli eval-precision "experience counters" --index-name collection --top-k 10 --boost-terms "experience counters" --sweep "0,0.1,0.2,0.3"
+& ".\.venv\Scripts\python.exe" -m magic_agent eval-precision "experience counters" --index-name collection --top-k 10 --boost-terms "experience counters" --sweep "0,0.1,0.2,0.3"
 
 # From a JSON file and save CSV
-& ".\.venv\Scripts\python.exe" -m magic_agent.cli eval-precision --queries-file ".\magic_agent\data\eval_queries.json" --sweep "0,0.2,0.3" --out-csv ".\magic_agent\eval_report.csv"
+& ".\.venv\Scripts\python.exe" -m magic_agent eval-precision --queries-file ".\magic_agent\data\eval_queries.json" --sweep "0,0.2,0.3" --out-csv ".\magic_agent\eval_report.csv"
 ```
 
 - Batching:

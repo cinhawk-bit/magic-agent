@@ -15,7 +15,7 @@ magic_agent/
   airtable.py
   app_logging.py
   check_env.py
-  cli.py
+  _legacy/
   cli_diag.py
   cli_mod.py
   config.py
