@@ -2,33 +2,36 @@
 
 This directory contains authoritative rule-atom files derived from the Magic: The Gathering Comprehensive Rules.
 
-**Schema version:** 1.0 (parent/exception/bundle)  
+**Schema version:** 1.1  
 **Embedding model:** text-embedding-3-large  
-**Dimension/metric:** 3072 / cosine  
-**Atom rule:** one subrule per record; CR text verbatim  
-**Index:** mtg-rules-atoms-v1
+**Dimension / metric:** 3072 / cosine  
+**Index (atoms namespace):** mtg-rules-atoms-v1  
+
+## Atom Contract
+
+- One rule or subrule per record.
+- Parent/child relationships explicitly defined.
+- CR text preserved verbatim.
+- No inferred or generated rule structure.
+- JSONL format only.
+
+## Bundle Contract (Derived)
+
+Bundles are generated from existing atoms and stored in a separate namespace:
+
+- Namespace: `bundles`
+- One rule family per bundle
+- No inferred subsections
+- Includes:
+ 	- `anchor_rule_id`
+ 	- ordered `atom_ids_in_order`
+ 	- `atom_count`
+ 	- summary used for embeddings
 
 ## Source of Truth
 
 - The `atoms/` directory contains canonical rule atoms.
-- Rule text is preserved verbatim from the CR.
+- Rule text is preserved verbatim from the Comprehensive Rules.
 - One rule (or rule family) per file.
-
-## File Types
-
-- `cr_*_atoms.jsonl` → authoritative rule-atom manifests
-- `cr_*_bundle.json` → optional full-context bundles (not used for default retrieval)
-- `ingest_logs/` → non-authoritative ingestion/audit logs
-
-## Ingestion Rules
-
-- Do not rewrite or normalize rule text.
-- One subrule = one atom.
-- Parent rules anchor child rules.
-- Metadata may evolve; rule text must not.
-
-## Vector Store
-
-- Pinecone is a retrieval layer only.
-- This repository is the system of record.
-- Canonical namespace is mtg-rules-atoms-v1. default is deprecated and may be deleted later.
+- `atoms_fixed/` contains validated post-fix outputs.
+- `atoms_archive/` contains historical or superseded versions.

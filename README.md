@@ -1,82 +1,171 @@
 # Magic Agent
 
-Tools and workflows for building and ingesting Magic: The Gathering rules atoms and related data.
+## What It Is
 
-This repo includes a modular CLI plus a rules pipeline used to convert, validate, and ingest the MTG Comprehensive Rules.
+Magic Agent is a reasoning-focused deck support system for Magic: The Gathering.
+It centers the player's personal card library and provides explainable mechanical reasoning using structured rule decomposition.
 
-## What This Project Does
+## The Problem
+
+Players often:
+
+- Filter collections manually
+- Rely on external recommendations
+- Lack confidence in mechanical interactions
+- Have limited time before play
+
+## The Approach
+
+Magic Agent combines:
+
+- A local card library (CSV)
+- A structured rules reasoning engine
+- Derived rule-family bundles
+- Namespace-separated vector retrieval
+
+The goal is not just suggestion — but explainable interaction.
+
+## Architecture Overview
+
+Rules -> Atoms
 
 - Converts rules text into atomized JSONL records.
-- Fixes parent/child structure for rules.
-- Validates and ingests atoms into Pinecone.
-- Stores canonical rules atoms in a single source-of-truth folder.
+- Preserves parent/child rule structure.
+- Validates and fixes rule-family relationships.
 
-## Key Folders (What to Show in Class)
+Atoms -> Bundles
 
-- rules/atoms/ - Canonical rule atoms (source of truth).
-- rules/atoms_fixed/ - Post-fix outputs by section (generated).
-- rules/atoms_archive/ - Archived duplicates and older copies.
-- rules-index/ - Plaintext rules source files.
-- rules/ingest_logs/ - Pinecone ingestion logs (archived; see archive/).
-- docs/ - Architecture, setup, and workflows.
-- archive/ - Dated archives (logs, vectorstore cache, staging artifacts).
-- src/ - Legacy migration area (not the active runtime layout).
+- Derives contextual rule-family bundles from atoms.
 
-## Rules Atom Workflow (Current)
+Namespaces
 
-1. Convert rules text into JSONL files under rules/atoms/.
-2. Run the fixer to normalize parent/child metadata.
-3. Validate the atoms.
-4. Ingest to Pinecone.
+- `mtg-rules-atoms-v1` -> atomic rules
+- `bundles` -> derived rule families
 
-## Commands
-
-From the magic_agent folder:
-
-```powershell
-# Fix a section range
-python rules/fix_atoms.py 900 905
-
-# Validate a range (run from workspace root if using validate_atoms.py)
-python ..\validate_atoms.py --start 900 --end 905
-
-# Ingest a section
-python rules/ingest.py cr_903_atoms.jsonl
-```
-
-## Environment
-
-Set these environment variables before ingestion:
-
-- OPENAI_API_KEY
-- PINECONE_API_KEY
-- PINECONE_INDEX_HOST
-- PINECONE_INDEX
-
-Canonical namespace is mtg-rules-atoms-v1. default is deprecated and may be deleted later.
-
-Canonical embedding spec lives in magic_agent/embeddings_config.py:
+Embedding Spec
 
 - Model: text-embedding-3-large
 - Dimensions: 3072
 
-## CLI Entry
+## Key Folders
 
-The modular CLI entrypoint is:
+- `rules/atoms/` - Canonical rule atoms (source of truth)
+- `rules/atoms_fixed/` - Post-fix outputs by section (generated)
+- `rules/atoms_archive/` - Archived duplicates and older copies
+- `rules-index/` - Plaintext rules source files
+- `rules/ingest_logs/` - Pinecone ingestion logs
+- `docs/` - Architecture, setup, workflows, troubleshooting
+- `archive/` - Historical artifacts and logs
+- `magic_agent/` - Active runtime code
+
+## System Flow
+
+```
+   ┌────────────────────────┐
+       │   Comprehensive Rules  │
+       └─────────────┬──────────┘
+             │
+             ▼
+        ┌────────────────────┐
+        │   Atom Ingestion   │
+        │  (rules/atoms)     │
+        └─────────────┬──────┘
+              │
+              ▼
+        ┌────────────────────┐
+        │ Pinecone Namespace │
+        │ mtg-rules-atoms-v1 │
+        │      (Atoms)       │
+        └─────────────┬──────┘
+              │
+              ▼
+       ┌────────────────────────┐
+       │   Bundle Generation    │
+       │ (Derived from Atoms)   │
+       └─────────────┬──────────┘
+             │
+             ▼
+        ┌────────────────────┐
+        │ Pinecone Namespace │
+        │      bundles       │
+        │     (Bundles)      │
+        └─────────────┬──────┘
+              │
+              ▼
+         ┌─────────────────┐
+         │ Retrieval Layer │
+         │ (CLI / Future UI)
+         └─────────────────┘
+```
+
+## Data Flow
+
+```
+RULE TEXT
+ │
+ ▼
+Atom JSON (parent/child)
+ │
+ ├── Validate → Fixer → Assistant
+ │
+ ▼
+Pinecone (Atoms Namespace)
+
+Atoms (per rule family)
+ │
+ ▼
+Lane 2 Bundle Worker
+ │
+ ▼
+Bundle JSONL
+ │
+ ▼
+Validation (VS Code)
+ │
+ ▼
+Pinecone (Bundles Namespace)
+
+Query Layer
+ │
+ ├── Atom Search (default)
+ └── Bundle Expansion (filtered by anchor_rule_id)
+```
+
+## Design Principles
+
+## Current Status
+
+- Atom ingestion verified
+- Bundle derivation contract stabilized
+- Namespace separation validated
+- Metadata filtering confirmed
+
+## Quick Start
+
+1. Create and activate the virtual environment:
+
+```powershell
+\.venv\Scripts\Activate.ps1
+```
+
+Verify environment configuration:
+
+```powershell
+python -m magic_agent.check_env
+```
+
+View available CLI commands:
 
 ```powershell
 python -m magic_agent --help
 ```
 
-Agent demo (developer path):
+For a short guided walkthrough of the current system state, see:
 
-```powershell
-python -m magic_agent agent demo --prompt "Summarize the project"
-```
+- [docs/demo.md](docs/demo.md)
 
-## Notes
+## Roadmap
 
-- rules/atoms/ is the canonical source for ingestion.
-- rules/atoms_fixed/ is generated output. Do not edit manually.
-- Any stray atoms should be moved to rules/atoms_archive/.
-- Large or local-only artifacts should be archived under archive/ with a short note.
+- Full canonical bundle ingest
+- Dedicated bundle query command
+- UI layer (rules + deck interaction)
