@@ -61,7 +61,7 @@ Embedding Spec
 ## System Flow
 
 ```
-   ┌────────────────────────┐
+       ┌────────────────────────┐
        │   Comprehensive Rules  │
        └─────────────┬──────────┘
              │
@@ -133,6 +133,13 @@ Query Layer
 
 ## Design Principles
 
+- **Atomic before abstract:** Decompose rules into precise units before building higher-level reasoning.
+- **Namespace separation:** Keep atoms and bundles isolated to prevent retrieval drift.
+- **Metadata-first precision:** Use structured fields (e.g., `anchor_rule_id`) to enable deterministic filtering.
+- **No inferred structure:** Bundles are derived only from existing atoms-no guessed subsections.
+- **Reproducible pipelines:** Validation and ingestion steps are rerunnable and auditable.
+- **Library-centered design:** The player's collection is the starting point, not external recommendations.
+
 ## Current Status
 
 - Atom ingestion verified
@@ -158,6 +165,12 @@ View available CLI commands:
 
 ```powershell
 python -m magic_agent --help
+```
+
+Run a test query:
+
+```powershell
+python -m magic_agent chat ask "What is trample?"
 ```
 
 For a short guided walkthrough of the current system state, see:
