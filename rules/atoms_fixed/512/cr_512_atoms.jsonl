@@ -1,1 +1,0 @@
-{"id": "cr:512.1", "rule_id": "512.1", "parent_rule_id": null, "atom_type": "parent", "section": "512", "source": "CR", "text": "512.1. The ending phase consists of two steps: end and cleanup.", "tags": ["ending_phase"], "requires_context": false, "context_rule_ids": []}
