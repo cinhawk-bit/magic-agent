@@ -1,5 +1,10 @@
 # Magic Agent
 
+
+**Status — paused, not currently runnable.** This system depends on Airtable (the card library and synergy tables) and Pinecone (the rules-atoms and bundles namespaces). Both services are inactive on my accounts at present, so the retrieval layer has nothing live to connect to. The code and design stand as built. This is a personal project; my capstone was a separate system.
+This document describes internal implementation details and development conventions for Magic Agent.
+
+
 ## What It Is
 
 Magic Agent is a reasoning-focused deck support system for Magic: The Gathering.
