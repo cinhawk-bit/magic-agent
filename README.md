@@ -60,7 +60,6 @@ Embedding Spec
 - `rules-index/` - Plaintext rules source files
 - `rules/ingest_logs/` - Pinecone ingestion logs
 - `docs/` - Architecture, setup, workflows, troubleshooting
-- `archive/` - Historical artifacts and logs
 - `magic_agent/` - Active runtime code
 
 ## System Flow
